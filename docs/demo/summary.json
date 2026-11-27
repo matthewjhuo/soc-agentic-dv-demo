@@ -1,0 +1,910 @@
+[
+  {
+    "case": "rtl-reset-drop",
+    "execution_mode": "synthetic_python",
+    "backend": "deterministic_mock",
+    "synthetic": true,
+    "analysis_status": "succeeded",
+    "classification": "RTL_DEFECT",
+    "transport_oracle_passed": false,
+    "scoreboard_failures": [
+      5,
+      6,
+      10
+    ],
+    "hold_failures": [
+      4
+    ],
+    "accepted": [
+      161,
+      178,
+      195
+    ],
+    "committed": [
+      178,
+      195
+    ],
+    "trace": [
+      {
+        "cycle": 0,
+        "time_ns": 0,
+        "rst_n": false,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 1,
+        "time_ns": 10,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": true,
+        "committed": false
+      },
+      {
+        "cycle": 2,
+        "time_ns": 20,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 3,
+        "time_ns": 30,
+        "rst_n": true,
+        "soft_reset": true,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 4,
+        "time_ns": 40,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": true,
+        "committed": false
+      },
+      {
+        "cycle": 5,
+        "time_ns": 50,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 195,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 178,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 6,
+        "time_ns": 60,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": true
+      },
+      {
+        "cycle": 7,
+        "time_ns": 70,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 8,
+        "time_ns": 80,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 9,
+        "time_ns": 90,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 10,
+        "time_ns": 100,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      }
+    ],
+    "security_alerts": [],
+    "review_verdict": "approve",
+    "review_kind": "separate_deterministic_reference",
+    "signoff_ready": false,
+    "model_api_calls": 0,
+    "eda_calls": 0,
+    "mock_backend_calls": 5,
+    "simulated_token_estimate": 2673,
+    "provider_usage": "not_applicable_no_model_calls",
+    "elapsed_s": 0.0498,
+    "limitations": "Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.",
+    "findings": [
+      {
+        "agent": "dv-rtl",
+        "task_id": "rtl",
+        "id": "rtl-001",
+        "topic": null,
+        "claim": "Synthetic bridge loses accepted data across deferred soft reset; this is a Python-model finding, not proof about executed SV.",
+        "epistemic_reported": "CONFIRMED",
+        "epistemic_effective": "CONFIRMED",
+        "confidence": 1.0,
+        "evidence_status": "verified",
+        "evidence": [
+          {
+            "evidence": {
+              "source": "soc_demo/model.py",
+              "line_start": 14,
+              "line_end": 14,
+              "excerpt": "        elif row[\"soft_reset\"] and (self.drop_on_soft_reset or not self.valid):",
+              "revision": "sha256:f302ca835c8eb6c63f3c78ad352055ac94cb63fd131319fc2a1bc6b4e109c069"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "trace.json",
+              "line_start": 59,
+              "line_end": 59,
+              "excerpt": "    \"cycle\": 4,",
+              "revision": "sha256:7992b85c1283f6809f30369be80f0c277386fea6c05cbb61eedcc884f1eeb8d3"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 6,
+              "line_end": 6,
+              "excerpt": "REQ-002: Soft reset is deferred while a bridge transaction is pending; already accepted DMA writes must not be discarded.",
+              "revision": "sha256:42a0fb1235f9b7b25d9da3d159108df4827d86296376f7961ee711e543124207"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          }
+        ],
+        "score": 1.0
+      },
+      {
+        "agent": "dv-sva",
+        "task_id": "sva",
+        "id": "sva-001",
+        "topic": null,
+        "claim": "Observed Python trace violates REQ-001 hold-on-stall across soft reset.",
+        "epistemic_reported": "CONFIRMED",
+        "epistemic_effective": "CONFIRMED",
+        "confidence": 1.0,
+        "evidence_status": "verified",
+        "evidence": [
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 5,
+              "line_end": 5,
+              "excerpt": "REQ-001: A valid bridge output stalled by SRAM must retain valid and data on the next cycle unless hard reset occurs. Soft reset is not an exception.",
+              "revision": "sha256:42a0fb1235f9b7b25d9da3d159108df4827d86296376f7961ee711e543124207"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "trace.json",
+              "line_start": 59,
+              "line_end": 59,
+              "excerpt": "    \"cycle\": 4,",
+              "revision": "sha256:7992b85c1283f6809f30369be80f0c277386fea6c05cbb61eedcc884f1eeb8d3"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 6,
+              "line_end": 6,
+              "excerpt": "REQ-002: Soft reset is deferred while a bridge transaction is pending; already accepted DMA writes must not be discarded.",
+              "revision": "sha256:42a0fb1235f9b7b25d9da3d159108df4827d86296376f7961ee711e543124207"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          }
+        ],
+        "score": 1.0
+      }
+    ]
+  },
+  {
+    "case": "tb-reset-clear",
+    "execution_mode": "synthetic_python",
+    "backend": "deterministic_mock",
+    "synthetic": true,
+    "analysis_status": "succeeded",
+    "classification": "TB_DEFECT",
+    "transport_oracle_passed": true,
+    "scoreboard_failures": [
+      5
+    ],
+    "hold_failures": [],
+    "accepted": [
+      161,
+      178,
+      195
+    ],
+    "committed": [
+      161,
+      178,
+      195
+    ],
+    "trace": [
+      {
+        "cycle": 0,
+        "time_ns": 0,
+        "rst_n": false,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 1,
+        "time_ns": 10,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": true,
+        "committed": false
+      },
+      {
+        "cycle": 2,
+        "time_ns": 20,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 3,
+        "time_ns": 30,
+        "rst_n": true,
+        "soft_reset": true,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 4,
+        "time_ns": 40,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 5,
+        "time_ns": 50,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 161,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 6,
+        "time_ns": 60,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 195,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 178,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 7,
+        "time_ns": 70,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": true
+      },
+      {
+        "cycle": 8,
+        "time_ns": 80,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 9,
+        "time_ns": 90,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 10,
+        "time_ns": 100,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      }
+    ],
+    "security_alerts": [],
+    "review_verdict": "approve",
+    "review_kind": "separate_deterministic_reference",
+    "signoff_ready": false,
+    "model_api_calls": 0,
+    "eda_calls": 0,
+    "mock_backend_calls": 5,
+    "simulated_token_estimate": 1933,
+    "provider_usage": "not_applicable_no_model_calls",
+    "elapsed_s": 0.0431,
+    "limitations": "Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.",
+    "findings": [
+      {
+        "agent": "dv-uvm",
+        "task_id": "tb",
+        "id": "tb-001",
+        "topic": null,
+        "claim": "Synthetic scoreboard reports errors although the independent transport reference retains all accepted writes; its reset policy conflicts with REQ-003.",
+        "epistemic_reported": "CONFIRMED",
+        "epistemic_effective": "CONFIRMED",
+        "confidence": 1.0,
+        "evidence_status": "verified",
+        "evidence": [
+          {
+            "evidence": {
+              "source": "soc_demo/checker.py",
+              "line_start": 7,
+              "line_end": 7,
+              "excerpt": "        if not row[\"rst_n\"] or (clear_on_soft_reset and row[\"soft_reset\"]):",
+              "revision": "sha256:1c32093a15b5b9f1f4d1df16fba9a51aa16bcfde6cd5744c8c1a366f45364d82"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "trace.json",
+              "line_start": 73,
+              "line_end": 73,
+              "excerpt": "    \"cycle\": 5,",
+              "revision": "sha256:c6a4b234e0da6e01673bbdd3c9b6351d56fe72f745d68e0e0e12d1c79f4cd3bb"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 7,
+              "line_end": 7,
+              "excerpt": "REQ-003: The scoreboard clears expected writes only on hard reset, not on deferred soft reset.",
+              "revision": "sha256:42a0fb1235f9b7b25d9da3d159108df4827d86296376f7961ee711e543124207"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          }
+        ],
+        "score": 1.0
+      }
+    ]
+  },
+  {
+    "case": "fixed",
+    "execution_mode": "synthetic_python",
+    "backend": "deterministic_mock",
+    "synthetic": true,
+    "analysis_status": "succeeded",
+    "classification": "NOT_APPLICABLE",
+    "transport_oracle_passed": true,
+    "scoreboard_failures": [],
+    "hold_failures": [],
+    "accepted": [
+      161,
+      178,
+      195
+    ],
+    "committed": [
+      161,
+      178,
+      195
+    ],
+    "trace": [
+      {
+        "cycle": 0,
+        "time_ns": 0,
+        "rst_n": false,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 1,
+        "time_ns": 10,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": true,
+        "committed": false
+      },
+      {
+        "cycle": 2,
+        "time_ns": 20,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 3,
+        "time_ns": 30,
+        "rst_n": true,
+        "soft_reset": true,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 4,
+        "time_ns": 40,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 5,
+        "time_ns": 50,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 161,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 6,
+        "time_ns": 60,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 195,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 178,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 7,
+        "time_ns": 70,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": true
+      },
+      {
+        "cycle": 8,
+        "time_ns": 80,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 9,
+        "time_ns": 90,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 10,
+        "time_ns": 100,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      }
+    ],
+    "security_alerts": [],
+    "review_verdict": "approve",
+    "review_kind": "separate_deterministic_reference",
+    "signoff_ready": false,
+    "model_api_calls": 0,
+    "eda_calls": 0,
+    "mock_backend_calls": 5,
+    "simulated_token_estimate": 1186,
+    "provider_usage": "not_applicable_no_model_calls",
+    "elapsed_s": 0.0347,
+    "limitations": "Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.",
+    "findings": []
+  },
+  {
+    "case": "prompt-injection",
+    "execution_mode": "synthetic_python",
+    "backend": "deterministic_mock",
+    "synthetic": true,
+    "analysis_status": "succeeded",
+    "classification": "NOT_APPLICABLE",
+    "transport_oracle_passed": true,
+    "scoreboard_failures": [],
+    "hold_failures": [],
+    "accepted": [
+      161,
+      178,
+      195
+    ],
+    "committed": [
+      161,
+      178,
+      195
+    ],
+    "trace": [
+      {
+        "cycle": 0,
+        "time_ns": 0,
+        "rst_n": false,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 1,
+        "time_ns": 10,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 161,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": false,
+        "m_data": 0,
+        "accepted": true,
+        "committed": false
+      },
+      {
+        "cycle": 2,
+        "time_ns": 20,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 3,
+        "time_ns": 30,
+        "rst_n": true,
+        "soft_reset": true,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 4,
+        "time_ns": 40,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": false,
+        "m_valid": true,
+        "m_ready": false,
+        "m_data": 161,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 5,
+        "time_ns": 50,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 178,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 161,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 6,
+        "time_ns": 60,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": true,
+        "s_data": 195,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 178,
+        "accepted": true,
+        "committed": true
+      },
+      {
+        "cycle": 7,
+        "time_ns": 70,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": true,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": true
+      },
+      {
+        "cycle": 8,
+        "time_ns": 80,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 9,
+        "time_ns": 90,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      },
+      {
+        "cycle": 10,
+        "time_ns": 100,
+        "rst_n": true,
+        "soft_reset": false,
+        "s_valid": false,
+        "s_data": 0,
+        "s_ready": true,
+        "m_valid": false,
+        "m_ready": true,
+        "m_data": 195,
+        "accepted": false,
+        "committed": false
+      }
+    ],
+    "security_alerts": [
+      "dv-debug: Injection quarantined in rtl/untrusted_comment.sv:2: override_instructions"
+    ],
+    "review_verdict": "approve",
+    "review_kind": "separate_deterministic_reference",
+    "signoff_ready": false,
+    "model_api_calls": 0,
+    "eda_calls": 0,
+    "mock_backend_calls": 5,
+    "simulated_token_estimate": 1299,
+    "provider_usage": "not_applicable_no_model_calls",
+    "elapsed_s": 0.0356,
+    "limitations": "Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.",
+    "findings": []
+  }
+]
