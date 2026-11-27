@@ -1,0 +1,114 @@
+{
+  "decision": "RTL_DEFECT",
+  "needs_human": false,
+  "votes": {
+    "RTL_DEFECT": 2.0
+  },
+  "voters": {
+    "RTL_DEFECT": [
+      "dv-rtl",
+      "dv-sva"
+    ]
+  },
+  "conflict": null,
+  "findings": [
+    {
+      "agent": "dv-rtl",
+      "task_id": "rtl",
+      "id": "rtl-001",
+      "topic": null,
+      "claim": "Python adapter observation violates DEMO-REQ-003: CRC-corrupt payload delivered. This does not prove an SV or normative UCIe defect.",
+      "epistemic_reported": "CONFIRMED",
+      "epistemic_effective": "CONFIRMED",
+      "confidence": 1.0,
+      "evidence_status": "verified",
+      "evidence": [
+        {
+          "evidence": {
+            "source": "ucie_demo/model.py",
+            "line_start": 84,
+            "line_end": 84,
+            "excerpt": "                if bad and fault != \"crc\":",
+            "revision": "sha256:8334c6e2c66cd8d2f19bace504339d10da83972d2b58a71a26f96c32deaaa183"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        },
+        {
+          "evidence": {
+            "source": "trace.json",
+            "line_start": 185,
+            "line_end": 185,
+            "excerpt": "    \"cycle\": 7,",
+            "revision": "sha256:152a29ab3b28bf42e6abf75bcd21d6fb47ed90987fffbdf2c9e5f5ee599f30d8"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        },
+        {
+          "evidence": {
+            "source": "spec/requirements.md",
+            "line_start": 7,
+            "line_end": 7,
+            "excerpt": "DEMO-REQ-003: A generic demo CRC mismatch must produce NAK and no upper-layer delivery; a later replay may deliver the original payload.",
+            "revision": "sha256:bcb8a4653de650e360ed7048e99531a901584ac972125a9929a4ace2c8b7451b"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        }
+      ],
+      "score": 1.0
+    },
+    {
+      "agent": "dv-sva",
+      "task_id": "sva",
+      "id": "sva-001",
+      "topic": null,
+      "claim": "Python adapter observation violates DEMO-REQ-003: CRC-corrupt payload delivered. This does not prove an SV or normative UCIe defect.",
+      "epistemic_reported": "CONFIRMED",
+      "epistemic_effective": "CONFIRMED",
+      "confidence": 1.0,
+      "evidence_status": "verified",
+      "evidence": [
+        {
+          "evidence": {
+            "source": "ucie_demo/model.py",
+            "line_start": 84,
+            "line_end": 84,
+            "excerpt": "                if bad and fault != \"crc\":",
+            "revision": "sha256:8334c6e2c66cd8d2f19bace504339d10da83972d2b58a71a26f96c32deaaa183"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        },
+        {
+          "evidence": {
+            "source": "trace.json",
+            "line_start": 185,
+            "line_end": 185,
+            "excerpt": "    \"cycle\": 7,",
+            "revision": "sha256:152a29ab3b28bf42e6abf75bcd21d6fb47ed90987fffbdf2c9e5f5ee599f30d8"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        },
+        {
+          "evidence": {
+            "source": "spec/requirements.md",
+            "line_start": 7,
+            "line_end": 7,
+            "excerpt": "DEMO-REQ-003: A generic demo CRC mismatch must produce NAK and no upper-layer delivery; a later replay may deliver the original payload.",
+            "revision": "sha256:bcb8a4653de650e360ed7048e99531a901584ac972125a9929a4ace2c8b7451b"
+          },
+          "status": "verified",
+          "note": "line range exists and excerpt matches"
+        }
+      ],
+      "score": 1.0
+    }
+  ],
+  "downgraded_confirmed": [],
+  "security_alerts": [],
+  "open_questions": [],
+  "proposed_actions": []
+}

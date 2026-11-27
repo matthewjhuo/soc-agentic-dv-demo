@@ -1,6 +1,8 @@
 # UCIe-inspired Demo 實際結果
 
-Python 3.13.5／Windows：28 項行為測試通過，7 個實際 framework DAG 完成。沒有 LLM 或 EDA 呼叫。本地 DEMO-ADAPTER-v1 不提供任何 UCIe revision compliance。
+先看 **[Agentic DV 操作教學](USING_AGENTIC_DV.md)** 與 **[真實 walkthrough 紀錄](walkthrough/WALKTHROUGH.md)**，了解如何提出問題、分工、檢查輸入／輸出、核對證據與審查。以下七案例是結果 gallery。
+
+Python 3.13.5／Windows：45 項行為測試通過，7 個實際 framework DAG 完成。沒有 LLM 或 EDA 呼叫。本地 DEMO-ADAPTER-v1 不提供任何 UCIe revision compliance。
 
 | 案例 | 分類 | Transport oracle | Protocol 失敗規則 | TB 失敗 cycle |
 | --- | --- | --- | --- | --- |

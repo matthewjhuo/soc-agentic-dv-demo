@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the offline synthetic demo; no model or EDA invocation."""
+"""Agentic DV demo CLI; defaults offline, live Gemini requires explicit authorization."""
 from pathlib import Path
 import sys
 

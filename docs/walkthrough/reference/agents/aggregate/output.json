@@ -1,0 +1,12 @@
+{
+  "decision": null,
+  "needs_human": false,
+  "votes": {},
+  "voters": {},
+  "conflict": null,
+  "findings": [],
+  "downgraded_confirmed": [],
+  "security_alerts": [],
+  "open_questions": [],
+  "proposed_actions": []
+}

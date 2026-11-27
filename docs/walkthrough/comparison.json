@@ -1,0 +1,40 @@
+{
+  "before": {
+    "case": "crc-retry-bug",
+    "backend": "deterministic_mock",
+    "analysis_status": "succeeded",
+    "classification": "RTL_DEFECT",
+    "transport_oracle_passed": false,
+    "protocol_failures": [
+      {
+        "cycle": 7,
+        "rule": "DEMO-REQ-003",
+        "detail": "CRC-corrupt payload delivered"
+      },
+      {
+        "cycle": 27,
+        "rule": "DEMO-REQ-005",
+        "detail": "Accepted and delivered streams differ at demo drain deadline"
+      }
+    ],
+    "scoreboard_failures": [
+      7
+    ],
+    "review_verdict": "approve",
+    "signoff_ready": false
+  },
+  "after": {
+    "case": "fixed",
+    "backend": "deterministic_mock",
+    "analysis_status": "succeeded",
+    "classification": "NOT_APPLICABLE",
+    "transport_oracle_passed": true,
+    "protocol_failures": [],
+    "scoreboard_failures": [],
+    "review_verdict": "approve",
+    "signoff_ready": false
+  },
+  "source_files_modified": false,
+  "comparison_kind": "separate_fixture_configurations_not_an_applied_patch",
+  "meaning": "The controlled fixed fixture is a reference comparison, not proof that an arbitrary DUT was repaired"
+}

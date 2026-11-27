@@ -1,0 +1,11 @@
+{
+  "agent": "dv-sva",
+  "task_id": "sva",
+  "attempt": 1,
+  "timeout_s": 120,
+  "status": "returned",
+  "input_tokens": 6162,
+  "output_tokens": 306,
+  "estimated": true,
+  "elapsed_s": 0.0023
+}

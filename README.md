@@ -2,7 +2,7 @@
 
 原 SoC demo 已改為 **UCIe-inspired 數位 adapter 驗證示範**：Chiplet A protocol → D2D adapter → abstract link → Chiplet B protocol。
 
-**Python 合成模型＋deterministic MockBackend；不呼叫 LLM、不執行 EDA、不提供 UCIe compliance 或 signoff。** 使用自訂 `DEMO-ADAPTER-v1` profile；正式規格版本尚未指定。Repo URL 保留 `soc-agentic-dv-demo`，舊版可在 Git history 查看。
+**預設 Python 合成模型＋deterministic MockBackend；不呼叫 LLM、不執行 EDA、不提供 UCIe compliance 或 signoff。** 另有需明確授權、檢查本機能力的可選 Linux Gemini backend；尚未做 live Gemini 驗證。 使用自訂 `DEMO-ADAPTER-v1` profile；正式規格版本尚未指定。Repo URL 保留 `soc-agentic-dv-demo`，舊版可在 Git history 查看。
 
 ```mermaid
 flowchart LR
@@ -16,6 +16,18 @@ flowchart LR
     Evidence --> Review[Separate deterministic reference review]
     Review --> Report[Markdown + interactive HTML]
 ```
+
+## 先學會使用 Agentic DV
+
+**[逐步操作教學：doctor → plan → run → inspect → compare](docs/USING_AGENTIC_DV.md)**
+
+```bash
+python demo.py walkthrough --case crc-retry-bug --output artifacts/my-first-session
+```
+
+這會真正執行六步教學，留下 `WALKTHROUGH.md`、角色的實際 request/response/validated output、證據、review、fixed 參考比較與 Gemini 接續 prompt。**[直接看已執行紀錄](docs/walkthrough/WALKTHROUGH.md)**。
+
+想讓目前 Gemini CLI 會話帶著操作，貼上 **[Gemini 操作 prompt](docs/GEMINI_DEMO_PROMPT.md)**。這個 repo 未自動安裝完整原生 skills/slash commands，不要把角色名稱當成已註冊的 Gemini subagent。
 
 ## 看 Demo
 
@@ -40,7 +52,7 @@ python -m unittest discover -s tests -v
 python demo.py --output artifacts/ucie-run-002
 ```
 
-開啟輸出的 `index.html`，切換案例查看 link states、CRC、replay、retrain、transaction lists 與逐 cycle 失敗點。各案例有 `report.md`、`result.json`、`trace.json`、`checker_results.json`、`simulation.log` 和 `.dv_agent/runs/triage/state.json`。
+開啟輸出的 `index.html`，切換案例查看 link states、CRC、replay、retrain、transaction lists 與逐 cycle 失敗點。各案例還會記錄 `agents/<task>/request-1.md`、`response-1.txt`、`output.json` 與 `usage.json`；另有 `report.md`、`result.json`、`trace.json`、`checker_results.json`、`simulation.log` 和 `.dv_agent/runs/triage/state.json`。
 
 ## 七個案例
 
@@ -79,6 +91,6 @@ MockBackend token 數只是字元估算；`provider_usage=not_applicable_no_mode
 
 ## 測試
 
-28 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping、vendor hashes。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
+45 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping、vendor hashes，以及實際 walkthrough、plan 零寫入、live 核准／相容性拒絕、Gemini adapter test double、不退回 mock、角色原始輸入／輸出與失敗紀錄。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
 
 來源 provenance 不代表新的上游授權；本 repo 未替上游程式另行宣告授權。

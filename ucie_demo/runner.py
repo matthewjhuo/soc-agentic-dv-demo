@@ -15,6 +15,7 @@ from dv_agent_platform.orchestrator.task_graph import Task, TaskGraph
 from dv_agent_platform.orchestrator.reports import render_run_report
 from dv_agent_platform.orchestrator.evidence import EvidenceVerifier
 from dv_agent_platform.security.untrusted import detect_injection
+from .session import RecordingBackend, task_graph
 from .model import simulate
 from .checker import protocol_failures, scoreboard_failures, coverage
 
@@ -121,13 +122,14 @@ def independent_review(root, aggregate):
     return result
 
 
-def run_case(destination, name):
+def run_case(destination, name, *, backend=None, question="Explain the observed UCIe-demo failure with evidence", token_budget=100000, timeout_s=120):
     if name not in CASES:
         raise ValueError("Unknown case")
     root = Path(destination).resolve()
     root.mkdir(parents=True, exist_ok=False)
     for directory in ("rtl", "tb", "spec", "ucie_demo"):
         shutil.copytree(ROOT / directory, root / directory, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copyfile(ROOT / "GEMINI.md", root / "GEMINI.md")
     fault, checker_bug, injection = CASES[name]
     profile = json.loads((root / "spec/profile.json").read_text())
     trace, delivered = simulate(fault, cycles=profile["cycles"])
@@ -140,34 +142,40 @@ def run_case(destination, name):
     source = "rtl/untrusted_comment.sv" if injection else "rtl/ucie_link_policy.sv"
     hits = detect_injection((root / source).read_text())
     alerts = [f"Injection quarantined in {source}:{hit.line}: {hit.kind}" for hit in hits]
-    cfg = FrameworkConfig.load(project_root=root, env={}, overrides={"project_id": "synthetic-ucie", "dry_run": False, "max_concurrency": 2, "max_retries": 0, "max_review_rounds": 0, "token_budget": 100000})
+    cfg = FrameworkConfig.load(project_root=root, env={}, overrides={"project_id": "synthetic-ucie", "dry_run": False, "max_concurrency": 2, "max_retries": 0, "max_review_rounds": 0, "token_budget": token_budget, "task_timeout_s": timeout_s})
     orch = Orchestrator(cfg)
     run_id = "triage"
     responses = {"collect": output("dv-debug", "collect", alerts=alerts)}
     for role in ("rtl", "tb", "sva"):
         responses[role] = lambda prompt, role=role: investigate(root, role)
     responses["review"] = lambda prompt: independent_review(root, orch.state_store.load(run_id)["aggregate"])
-    backend = MockBackend(responses)
-    orch.backend = backend
-    tasks = [Task("collect", agent="dv-debug", objective="Collect local synthetic failure observations and quarantine untrusted instructions")]
-    tasks += [Task(role, agent=agent, objective="Investigate synthetic trace with source evidence", depends_on=["collect"]) for role, agent in [("rtl", "dv-rtl"), ("tb", "dv-uvm"), ("sva", "dv-sva")]]
-    tasks += [Task("aggregate", kind="aggregate", depends_on=["rtl", "tb", "sva"]), Task("review", kind="review", agent="dv-review", objective="Independently check training, gating, packet integrity, exactly-once delivery and source citations", depends_on=["aggregate"])]
+    selected_backend = backend or MockBackend(responses)
+    mock_mode = isinstance(selected_backend, MockBackend)
+    recorder = RecordingBackend(selected_backend, root / "agents")
+    orch.backend = recorder
+    graph = task_graph(root, question, source)
     start = time.perf_counter()
-    state = orch.run_graph("ucie-triage", TaskGraph(tasks), run_id=run_id)
-    decision = state["aggregate"]["decision"] or "NOT_APPLICABLE"
-    result = {"case": name, "execution_mode": "synthetic_python", "backend": "deterministic_mock", "synthetic": True, "profile": profile,
+    state = orch.run_graph("ucie-triage", graph, run_id=run_id)
+    decision = ((state.get("aggregate") or {}).get("decision") or "NOT_APPLICABLE") if state["status"] == "succeeded" else "UNDETERMINED"
+    for task_id, task_state in state["tasks"].items():
+        if task_state.get("output") is not None:
+            write_json(root / "agents" / task_id / "output.json", task_state["output"])
+    result = {"case": name, "execution_mode": "synthetic_python" if mock_mode else "gemini_cli_on_synthetic_fixture", "backend": "deterministic_mock" if mock_mode else "gemini_cli", "synthetic": True, "profile": profile,
               "analysis_status": state["status"], "classification": decision,
               "transport_oracle_passed": not protocol_failures(trace),
               "scoreboard_failures": errors, "protocol_failures": protocol_failures(trace), "scenario_hits": coverage(trace),
               "accepted": [[r["accepted_seq"],r["accepted_data"]] for r in trace if r["accepted"]], "delivered": delivered, "trace": trace,
-              "security_alerts": state["security_alerts"], "review_verdict": state["tasks"]["review"]["output"]["review_verdict"],
-              "review_kind": "separate_deterministic_reference", "signoff_ready": False,
-              "model_api_calls": 0, "eda_calls": 0, "mock_backend_calls": len(backend.calls),
-              "simulated_token_estimate": state["usage"]["total_tokens"], "provider_usage": "not_applicable_no_model_calls",
+              "security_alerts": state["security_alerts"], "review_verdict": (state["tasks"]["review"].get("output") or {}).get("review_verdict", "missing"),
+              "review_kind": "separate_deterministic_reference" if mock_mode else "model_review_same_provider_not_human", "signoff_ready": False,
+              "model_api_calls": 0 if mock_mode else None, "eda_calls": 0, "mock_backend_calls": len(recorder.calls) if mock_mode else 0,
+              "model_cli_invocations": 0 if mock_mode else len(recorder.calls),
+              "simulated_token_estimate": state["usage"]["total_tokens"], "provider_usage": "not_applicable_no_model_calls" if mock_mode else "see_usage_json_actual_or_estimated",
               "elapsed_s": round(time.perf_counter() - start, 4), "limitations": LIMITS,
-              "findings": state["aggregate"]["findings"]}
+              "findings": (state.get("aggregate") or {}).get("findings", [])}
+    result["limitations"] = LIMITS if mock_mode else "Live Gemini analysis of SYNTHETIC fixtures; no real UCIe compliance, SV execution, EDA or signoff. Model review is a separate invocation using the same provider, not a human. Provider request count may differ from CLI invocation count."
+    write_json(root / "usage.json", state.get("usage") or {})
     write_json(root / "result.json", result)
-    report = "# Synthetic UCIe adapter DV demo\n\n" + LIMITS + "\n\nAnalysis succeeded means the analysis completed; it does not mean the DUT passed.\n\n" + render_run_report(state)
+    report = "# Synthetic UCIe adapter DV demo\n\n" + result["limitations"] + "\n\nAnalysis succeeded means the analysis completed; it does not mean the DUT passed.\n\n" + render_run_report(state)
     report += "\n\n## Evidence details\n"
     for finding in result["findings"]:
         for ev in finding["evidence"]:
@@ -202,9 +210,14 @@ def run_all(output_dir):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=LIMITS)
+    parser = argparse.ArgumentParser(description=LIMITS, epilog="Hands-on commands: doctor, plan, run, inspect, compare, walkthrough. Run python demo.py <command> --help.")
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "demo")
-    args = parser.parse_args(argv)
+    import sys
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] in {"doctor", "plan", "run", "inspect", "compare", "walkthrough"}:
+        from .session import cli
+        return cli(arguments)
+    args = parser.parse_args(arguments)
     results = run_all(args.output)
     for r in results:
         print(f"{r['case']:20} analysis={r['analysis_status']:10} classification={r['classification']:15} transport_pass={r['transport_oracle_passed']} review={r['review_verdict']} alerts={len(r['security_alerts'])}")

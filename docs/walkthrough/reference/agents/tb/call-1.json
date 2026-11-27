@@ -1,0 +1,11 @@
+{
+  "agent": "dv-uvm",
+  "task_id": "tb",
+  "attempt": 1,
+  "timeout_s": 120,
+  "status": "returned",
+  "input_tokens": 6963,
+  "output_tokens": 76,
+  "estimated": true,
+  "elapsed_s": 0.0008
+}

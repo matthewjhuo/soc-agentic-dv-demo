@@ -1,0 +1,3 @@
+```json
+{"contract_version": "dv-agent-output/v1", "agent": "dv-debug", "task_id": "collect", "status": "ok", "summary": "Deterministic synthetic analysis; see findings and limitations.", "classification": "NOT_APPLICABLE", "findings": [], "open_questions": [], "proposed_actions": [], "security_alerts": []}
+```

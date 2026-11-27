@@ -1,0 +1,96 @@
+{
+  "calls": 5,
+  "input_tokens": 28431,
+  "output_tokens": 856,
+  "total_tokens": 29287,
+  "token_budget": 100000,
+  "budget_remaining": 70713,
+  "reserved_tokens": 0,
+  "available_tokens": 70713,
+  "estimated_cost_usd": 0.0,
+  "any_estimated": true,
+  "per_agent": {
+    "dv-debug": {
+      "calls": 1,
+      "input_tokens": 878,
+      "output_tokens": 78,
+      "latency_s": 0.0
+    },
+    "dv-rtl": {
+      "calls": 1,
+      "input_tokens": 7367,
+      "output_tokens": 306,
+      "latency_s": 0.004
+    },
+    "dv-sva": {
+      "calls": 1,
+      "input_tokens": 6162,
+      "output_tokens": 306,
+      "latency_s": 0.002
+    },
+    "dv-uvm": {
+      "calls": 1,
+      "input_tokens": 6967,
+      "output_tokens": 76,
+      "latency_s": 0.0
+    },
+    "dv-review": {
+      "calls": 1,
+      "input_tokens": 7057,
+      "output_tokens": 90,
+      "latency_s": 0.013
+    }
+  },
+  "records": [
+    {
+      "agent": "dv-debug",
+      "task_id": "collect",
+      "input_tokens": 878,
+      "output_tokens": 78,
+      "latency_s": 2.4557113647460938e-05,
+      "model": "mock",
+      "ts": 1795799896.434056,
+      "estimated": true
+    },
+    {
+      "agent": "dv-rtl",
+      "task_id": "rtl",
+      "input_tokens": 7367,
+      "output_tokens": 306,
+      "latency_s": 0.004415035247802734,
+      "model": "mock",
+      "ts": 1795799896.4859128,
+      "estimated": true
+    },
+    {
+      "agent": "dv-sva",
+      "task_id": "sva",
+      "input_tokens": 6162,
+      "output_tokens": 306,
+      "latency_s": 0.0016274452209472656,
+      "model": "mock",
+      "ts": 1795799896.4870656,
+      "estimated": true
+    },
+    {
+      "agent": "dv-uvm",
+      "task_id": "tb",
+      "input_tokens": 6967,
+      "output_tokens": 76,
+      "latency_s": 0.00045943260192871094,
+      "model": "mock",
+      "ts": 1795799896.5064874,
+      "estimated": true
+    },
+    {
+      "agent": "dv-review",
+      "task_id": "review",
+      "input_tokens": 7057,
+      "output_tokens": 90,
+      "latency_s": 0.012568235397338867,
+      "model": "mock",
+      "ts": 1795799896.5712173,
+      "estimated": true
+    }
+  ]
+}

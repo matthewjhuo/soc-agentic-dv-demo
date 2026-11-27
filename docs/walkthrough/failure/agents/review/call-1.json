@@ -1,0 +1,11 @@
+{
+  "agent": "dv-review",
+  "task_id": "review",
+  "attempt": 1,
+  "timeout_s": 120,
+  "status": "returned",
+  "input_tokens": 7057,
+  "output_tokens": 90,
+  "estimated": true,
+  "elapsed_s": 0.0129
+}

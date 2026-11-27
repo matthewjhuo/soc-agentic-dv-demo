@@ -1,0 +1,264 @@
+{
+  "run_id": "triage",
+  "status": "succeeded",
+  "levels": [
+    [
+      "collect"
+    ],
+    [
+      "rtl",
+      "sva",
+      "tb"
+    ],
+    [
+      "aggregate"
+    ],
+    [
+      "review"
+    ]
+  ],
+  "tasks": {
+    "collect": {
+      "status": "succeeded",
+      "attempts": 1
+    },
+    "rtl": {
+      "status": "succeeded",
+      "attempts": 1
+    },
+    "tb": {
+      "status": "succeeded",
+      "attempts": 1
+    },
+    "sva": {
+      "status": "succeeded",
+      "attempts": 1
+    },
+    "aggregate": {
+      "status": "succeeded",
+      "attempts": 1
+    },
+    "review": {
+      "status": "succeeded",
+      "attempts": 1
+    }
+  },
+  "aggregate": {
+    "decision": "RTL_DEFECT",
+    "needs_human": false,
+    "votes": {
+      "RTL_DEFECT": 2.0
+    },
+    "voters": {
+      "RTL_DEFECT": [
+        "dv-rtl",
+        "dv-sva"
+      ]
+    },
+    "conflict": null,
+    "findings": [
+      {
+        "agent": "dv-rtl",
+        "task_id": "rtl",
+        "id": "rtl-001",
+        "topic": null,
+        "claim": "Python adapter observation violates DEMO-REQ-003: CRC-corrupt payload delivered. This does not prove an SV or normative UCIe defect.",
+        "epistemic_reported": "CONFIRMED",
+        "epistemic_effective": "CONFIRMED",
+        "confidence": 1.0,
+        "evidence_status": "verified",
+        "evidence": [
+          {
+            "evidence": {
+              "source": "ucie_demo/model.py",
+              "line_start": 84,
+              "line_end": 84,
+              "excerpt": "                if bad and fault != \"crc\":",
+              "revision": "sha256:8334c6e2c66cd8d2f19bace504339d10da83972d2b58a71a26f96c32deaaa183"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "trace.json",
+              "line_start": 185,
+              "line_end": 185,
+              "excerpt": "    \"cycle\": 7,",
+              "revision": "sha256:152a29ab3b28bf42e6abf75bcd21d6fb47ed90987fffbdf2c9e5f5ee599f30d8"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 7,
+              "line_end": 7,
+              "excerpt": "DEMO-REQ-003: A generic demo CRC mismatch must produce NAK and no upper-layer delivery; a later replay may deliver the original payload.",
+              "revision": "sha256:bcb8a4653de650e360ed7048e99531a901584ac972125a9929a4ace2c8b7451b"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          }
+        ],
+        "score": 1.0
+      },
+      {
+        "agent": "dv-sva",
+        "task_id": "sva",
+        "id": "sva-001",
+        "topic": null,
+        "claim": "Python adapter observation violates DEMO-REQ-003: CRC-corrupt payload delivered. This does not prove an SV or normative UCIe defect.",
+        "epistemic_reported": "CONFIRMED",
+        "epistemic_effective": "CONFIRMED",
+        "confidence": 1.0,
+        "evidence_status": "verified",
+        "evidence": [
+          {
+            "evidence": {
+              "source": "ucie_demo/model.py",
+              "line_start": 84,
+              "line_end": 84,
+              "excerpt": "                if bad and fault != \"crc\":",
+              "revision": "sha256:8334c6e2c66cd8d2f19bace504339d10da83972d2b58a71a26f96c32deaaa183"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "trace.json",
+              "line_start": 185,
+              "line_end": 185,
+              "excerpt": "    \"cycle\": 7,",
+              "revision": "sha256:152a29ab3b28bf42e6abf75bcd21d6fb47ed90987fffbdf2c9e5f5ee599f30d8"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          },
+          {
+            "evidence": {
+              "source": "spec/requirements.md",
+              "line_start": 7,
+              "line_end": 7,
+              "excerpt": "DEMO-REQ-003: A generic demo CRC mismatch must produce NAK and no upper-layer delivery; a later replay may deliver the original payload.",
+              "revision": "sha256:bcb8a4653de650e360ed7048e99531a901584ac972125a9929a4ace2c8b7451b"
+            },
+            "status": "verified",
+            "note": "line range exists and excerpt matches"
+          }
+        ],
+        "score": 1.0
+      }
+    ],
+    "downgraded_confirmed": [],
+    "security_alerts": [],
+    "open_questions": [],
+    "proposed_actions": []
+  },
+  "review_history": [
+    {
+      "round": 1,
+      "verdict": "approve",
+      "issues": []
+    }
+  ],
+  "security_alerts": [],
+  "usage": {
+    "calls": 5,
+    "input_tokens": 28431,
+    "output_tokens": 856,
+    "total_tokens": 29287,
+    "token_budget": 100000,
+    "budget_remaining": 70713,
+    "reserved_tokens": 0,
+    "available_tokens": 70713,
+    "estimated_cost_usd": 0.0,
+    "any_estimated": true,
+    "per_agent": {
+      "dv-debug": {
+        "calls": 1,
+        "input_tokens": 878,
+        "output_tokens": 78,
+        "latency_s": 0.0
+      },
+      "dv-rtl": {
+        "calls": 1,
+        "input_tokens": 7367,
+        "output_tokens": 306,
+        "latency_s": 0.004
+      },
+      "dv-sva": {
+        "calls": 1,
+        "input_tokens": 6162,
+        "output_tokens": 306,
+        "latency_s": 0.002
+      },
+      "dv-uvm": {
+        "calls": 1,
+        "input_tokens": 6967,
+        "output_tokens": 76,
+        "latency_s": 0.0
+      },
+      "dv-review": {
+        "calls": 1,
+        "input_tokens": 7057,
+        "output_tokens": 90,
+        "latency_s": 0.013
+      }
+    },
+    "records": [
+      {
+        "agent": "dv-debug",
+        "task_id": "collect",
+        "input_tokens": 878,
+        "output_tokens": 78,
+        "latency_s": 2.4557113647460938e-05,
+        "model": "mock",
+        "ts": 1795799896.434056,
+        "estimated": true
+      },
+      {
+        "agent": "dv-rtl",
+        "task_id": "rtl",
+        "input_tokens": 7367,
+        "output_tokens": 306,
+        "latency_s": 0.004415035247802734,
+        "model": "mock",
+        "ts": 1795799896.4859128,
+        "estimated": true
+      },
+      {
+        "agent": "dv-sva",
+        "task_id": "sva",
+        "input_tokens": 6162,
+        "output_tokens": 306,
+        "latency_s": 0.0016274452209472656,
+        "model": "mock",
+        "ts": 1795799896.4870656,
+        "estimated": true
+      },
+      {
+        "agent": "dv-uvm",
+        "task_id": "tb",
+        "input_tokens": 6967,
+        "output_tokens": 76,
+        "latency_s": 0.00045943260192871094,
+        "model": "mock",
+        "ts": 1795799896.5064874,
+        "estimated": true
+      },
+      {
+        "agent": "dv-review",
+        "task_id": "review",
+        "input_tokens": 7057,
+        "output_tokens": 90,
+        "latency_s": 0.012568235397338867,
+        "model": "mock",
+        "ts": 1795799896.5712173,
+        "estimated": true
+      }
+    ]
+  }
+}

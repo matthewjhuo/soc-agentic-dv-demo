@@ -7,3 +7,5 @@ The default flow uses the pinned genuine framework runtime with deterministic Mo
 Safe commands: python -m unittest discover -s tests -v; python demo.py --output artifacts/new-ucie-run. Choose a new output directory; do not delete user files to rerun.
 
 Use this Gemini session for optional read-only analysis. Additional live calls, EDA, source edits outside this demo, tickets or Perforce writes require separate authorization. Do not modify global settings or read credentials. No native Gemini assets are assumed to be installed.
+
+For hands-on operation, read docs/USING_AGENTIC_DV.md. Default walkthrough/run use MockBackend. The current Gemini session may guide read-only CLI use; extra headless Gemini requires explicit --backend gemini --execute-model plus local help verification. This repo does not register native Gemini skills/agents/slash commands. Never invent /dv commands as installed. Live provider requests are not counted from CLI invocation count. Do not call a fixed reference fixture an applied source repair.

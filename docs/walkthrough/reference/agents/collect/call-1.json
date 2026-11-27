@@ -1,0 +1,11 @@
+{
+  "agent": "dv-debug",
+  "task_id": "collect",
+  "attempt": 1,
+  "timeout_s": 120,
+  "status": "returned",
+  "input_tokens": 868,
+  "output_tokens": 78,
+  "estimated": true,
+  "elapsed_s": 0.0004
+}
