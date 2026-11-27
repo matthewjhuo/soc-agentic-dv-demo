@@ -91,6 +91,6 @@ MockBackend token 數只是字元估算；`provider_usage=not_applicable_no_mode
 
 ## 測試
 
-45 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping、vendor hashes，以及實際 walkthrough、plan 零寫入、live 核准／相容性拒絕、Gemini adapter test double、不退回 mock、角色原始輸入／輸出與失敗紀錄。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
+46 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping、vendor hashes，以及實際 walkthrough、plan 零寫入、live 核准／相容性拒絕、Gemini adapter test double、不退回 mock、角色原始輸入／輸出與失敗紀錄。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
 
 來源 provenance 不代表新的上游授權；本 repo 未替上游程式另行宣告授權。

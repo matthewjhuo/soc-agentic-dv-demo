@@ -171,7 +171,7 @@ python demo.py run --case crc-retry-bug --backend gemini --execute-model --outpu
 - 正常完整流程有 collect、rtl、tb、sva、review 五次 CLI invocations。provider 內部 API 請求數可能不同，因此不把五次 CLI 當成五次供應商 API。
 - `usage.json` 保留供應商回傳或估算用量；reservation 不是帳務硬上限，pricing 未配置時不能把 0 當成免費。
 - 模型答案與 review 不一定同意 mock，也可能 needs_input、reject 或失敗；不會自動退回 mock。
-- 每個角色收到實際需求、trace 與相關來源，以及 output contract；不依賴未確認的 Gemini 原生 agent schema。
+- 每個角色收到實際需求、trace 與相關來源，以及 output contract；使用一般角色文字 prompt，不送未驗證的 @agent 呼叫，也不依賴未確認的 Gemini 原生 agent schema。
 - read-only plan 依賴本機 CLI 的實際行為，不能取代 OS/gateway 保護。
 - Windows 的長 prompt／CLI wrapper 啟動尚未驗證，live 模式會明確拒絕；Windows 離線操作仍可使用。
 - 不會自動啟動公司 EDA。模型 reviewer 是同一服務的另一次角色呼叫，不能冒充人工或不同供應商獨立審查。

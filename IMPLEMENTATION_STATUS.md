@@ -4,7 +4,7 @@ The former DMA/bridge/SRAM demo is replaced by UCIe-inspired DEMO-ADAPTER-v1. Ex
 
 Implemented: two abstract endpoint training FSMs; negotiated ACTIVE gating; generic CRC-32 corruption/NAK/replay; duplicate suppression after lost ACK; backpressure; retention of unacknowledged traffic across the local retrain contract; TB reset-policy false alarm; injection quarantine; seven real framework DAG runs with source-backed findings, current evidence validation and separate deterministic review; local HTML/Markdown/JSON artifacts.
 
-Actual local validation: Python 3.13.5 / Windows; 45 behavior tests passed; seven scenarios completed. Fixed case hit all eight documented local scenarios. Dashboard embedded JSON, README links and published artifact path hygiene checked. Vendor hashes unchanged. No model/API/EDA execution.
+Actual local validation: Python 3.13.5 / Windows; 46 behavior tests passed; seven scenarios completed. Fixed case hit all eight documented local scenarios. Dashboard embedded JSON, README links and published artifact path hygiene checked. Vendor hashes unchanged. No model/API/EDA execution.
 
 Sources and differences: docs/UCIE_SCOPE.md. No UCIe revision compliance, normative flit/CRC/FDI/RDI/timing, electrical PHY, lane repair, PCIe/CXL, CDC/RDC, VIP, formal proof or signoff. SV files are illustrative and uncompiled. All CONFIRMED findings are scoped to the Python model/local requirements. Native Gemini discovery/live model performance remain unverified.
 
@@ -17,4 +17,4 @@ Added doctor/plan/run/inspect/compare/walkthrough commands; actual redacted back
 
 Optional Linux GeminiCliBackend requires --execute-model and local version/help verification; no silent mock fallback. Backend interface tested with subprocess test doubles only. Local doctor found no Gemini executable; live Gemini/model quality is NOT verified. No model or EDA calls made. Windows offline mode remains supported; Windows live backend is explicitly unavailable. Fixed reference comparison does not apply a source patch.
 
-Source tests: 45 passed on Python 3.13.5/Windows, including real CLI walkthrough execution and adapter test-double coverage. Published walkthrough contains actual prompts/outputs/citations/review and zero model/EDA calls. CI now also runs the hands-on walkthrough. Next: publish these teaching changes and inspect four platform/version CI jobs.
+Source tests: 46 passed on Python 3.13.5/Windows, including real CLI walkthrough execution and adapter test-double coverage. Published walkthrough contains actual prompts/outputs/citations/review and zero model/EDA calls. CI now also runs the hands-on walkthrough. Next: publish these teaching changes and inspect four platform/version CI jobs.

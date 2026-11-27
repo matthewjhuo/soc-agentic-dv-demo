@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'vendor/framework/src'))
-from ucie_demo.session import plan,doctor,live_backend,inspect_run,compare,walkthrough,RecordingBackend,cli
+from ucie_demo.session import plan,doctor,live_backend,inspect_run,compare,walkthrough,RecordingBackend,RolePromptGeminiBackend,cli
 from ucie_demo.runner import run_case,output,main
 from dv_agent_platform.orchestrator.backends import MockBackend,GeminiCliBackend,BackendResult
 from dv_agent_platform.errors import BackendError
@@ -141,13 +141,21 @@ class SessionBehavior(unittest.TestCase):
             if task=='review':response.update(review_verdict='approve',review_issues=[])
             self.assertEqual(argv[argv.index('--approval-mode')+1],'plan')
             return subprocess.CompletedProcess(argv,0,json.dumps({'response':json.dumps(response),'stats':{'models':{'test-double':{'tokens':{'prompt':10,'candidates':10}}}}}), '')
-        backend=GeminiCliBackend(command=['not-a-real-gemini'])
+        backend=RolePromptGeminiBackend(command=['not-a-real-gemini'])
         with patch('subprocess.run',side_effect=fake_run):r=run_case(self.root/'model-shim','fixed',backend=backend)
         self.assertEqual(r['backend'],'gemini_cli');self.assertEqual(r['model_cli_invocations'],5)
         self.assertIsNone(r['model_api_calls']);self.assertEqual(len(calls),5)
         self.assertEqual(r['review_kind'],'model_review_same_provider_not_human')
         self.assertEqual(r['analysis_status'],'succeeded')
         self.assertTrue((self.root/'model-shim/usage.json').is_file())
+
+    def test_live_role_is_plain_prompt_not_unverified_native_agent(self):
+        backend=RolePromptGeminiBackend(command=["gemini"])
+        argv=backend.build_argv("dv-rtl","AGENT_ROLE: dv-rtl\nTASK_ID: rtl")
+        prompt=argv[argv.index("-p")+1]
+        self.assertEqual(prompt,"AGENT_ROLE: dv-rtl\nTASK_ID: rtl")
+        self.assertNotIn("@dv-rtl",prompt)
+        self.assertEqual(argv[argv.index("--approval-mode")+1],"plan")
 
     def test_live_model_cannot_silently_fall_back_to_mock(self):
         backend=GeminiCliBackend(command=['missing'])

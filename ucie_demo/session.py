@@ -113,13 +113,21 @@ def doctor(command=None,probe=False):
     return result
 
 
+class RolePromptGeminiBackend(GeminiCliBackend):
+    """Use plain role instructions; do not assume native @agent registration."""
+    def build_argv(self,agent,prompt):
+        argv=super().build_argv(agent,prompt)
+        argv[argv.index("-p")+1]=prompt  # AGENT_ROLE and duties already live in the recorded prompt.
+        return argv
+
+
 def live_backend(command=None,execute=False):
     if not execute:raise ValueError("Live Gemini requires explicit --execute-model authorization; use plan first")
     report=doctor(command,probe=True)
     if not report["gemini"]["verified"]:raise ValueError(report["gemini"]["reason"])
     # Windows command-line length / .cmd launching is not validated for large prompts.
     if os.name=="nt":raise ValueError("Live backend requires a validated Linux Gemini CLI; Windows offline demo remains supported")
-    return GeminiCliBackend(command=command,cwd=None,approval_mode="plan")
+    return RolePromptGeminiBackend(command=command,cwd=None,approval_mode="plan")
 
 
 def inspect_run(directory,task=None):
