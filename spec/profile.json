@@ -1,0 +1,27 @@
+{
+  "profile_id": "DEMO-ADAPTER-v1",
+  "synthetic": true,
+  "normative_ucie_revision": null,
+  "compliance_claim": false,
+  "signal_mapping": "local abstraction; not normative FDI/RDI",
+  "crc": "zlib CRC-32 over little-endian uint32 sequence and payload; not UCIe wire CRC",
+  "cycles": 28,
+  "tick_label_ns": 10,
+  "outstanding_packets": 1,
+  "stimulus": {
+    "corrupt_sequence_0_once": true,
+    "lose_sequence_1_ack_once": true,
+    "retrain_cycle": 14
+  },
+  "unimplemented": [
+    "electrical PHY",
+    "lane repair",
+    "speed/width negotiation details",
+    "UCIe flit encoding",
+    "normative CRC/retry timers",
+    "FDI/RDI timing",
+    "PCIe/CXL",
+    "CDC/RDC",
+    "compliance certification"
+  ]
+}

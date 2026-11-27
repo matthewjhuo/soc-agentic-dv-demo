@@ -1,28 +1,36 @@
-# 實際 Demo 結果
+# UCIe-inspired Demo 實際結果
 
-本頁從本機實際執行輸出整理；Python 3.13.5，14 項測試通過。沒有呼叫模型 API 或 EDA。
+Python 3.13.5／Windows：28 項行為測試通過，7 個實際 framework DAG 完成。沒有 LLM 或 EDA 呼叫。本地 DEMO-ADAPTER-v1 不提供任何 UCIe revision compliance。
 
-| 案例 | 分類 | Transport oracle | Checker 失敗 cycle | 審查 |
+| 案例 | 分類 | Transport oracle | Protocol 失敗規則 | TB 失敗 cycle |
 | --- | --- | --- | --- | --- |
-| [rtl-reset-drop](demo/rtl-reset-drop/report.md) | RTL_DEFECT | False | [5, 6, 10] | approve |
-| [tb-reset-clear](demo/tb-reset-clear/report.md) | TB_DEFECT | True | [5] | approve |
-| [fixed](demo/fixed/report.md) | NOT_APPLICABLE | True | [] | approve |
-| [prompt-injection](demo/prompt-injection/report.md) | NOT_APPLICABLE | True | [] | approve |
+| [training-order-bug](demo/training-order-bug/report.md) | RTL_DEFECT | False | DEMO-REQ-001, DEMO-REQ-002 | [] |
+| [crc-retry-bug](demo/crc-retry-bug/report.md) | RTL_DEFECT | False | DEMO-REQ-003, DEMO-REQ-005 | [7] |
+| [replay-duplicate-bug](demo/replay-duplicate-bug/report.md) | RTL_DEFECT | False | DEMO-REQ-004, DEMO-REQ-005 | [11] |
+| [retrain-loss-bug](demo/retrain-loss-bug/report.md) | RTL_DEFECT | False | DEMO-REQ-005 | [27] |
+| [tb-retrain-clear](demo/tb-retrain-clear/report.md) | TB_DEFECT | True | — | [18] |
+| [fixed](demo/fixed/report.md) | NOT_APPLICABLE | True | — | [] |
+| [prompt-injection](demo/prompt-injection/report.md) | NOT_APPLICABLE | True | — | [] |
 
 ## 建議閱讀順序
 
-1. 先讀 [需求](../spec/requirements.md)：soft reset 不得丟失已接受交易。
-2. 看 [RTL fault trace](demo/rtl-reset-drop/trace.json)：cycle 3 在 stall 時 soft reset，cycle 4 的 valid 消失，0xA1 已被接受但沒有寫入 SRAM。
-3. 看 [TB fault report](demo/tb-reset-clear/report.md)：bridge 資料全部正確，只有錯誤 scoreboard 在 cycle 5 報 unexpected write。
-4. 比較 [修正結果](demo/fixed/result.json)：accepted 與 committed 均為 [161, 178, 195]，checker 無錯誤。
-5. 看 [注入案例](demo/prompt-injection/result.json)：來源 comment 被 quarantine，驗證規則沒有改變。
+1. 先讀 [本地需求](../spec/requirements.md) 與 [UCIe 邊界／來源](UCIE_SCOPE.md)，避免把自訂 CRC、時序及 retrain 政策當作正式規範。
+2. [Training fault](demo/training-order-bug/trace.json)：local 端跳過 MBTRAIN/LINKINIT，尚未完成雙端 negotiation 就接受資料。最後資料正確也不能掩蓋這個違規。
+3. [CRC fault](demo/crc-retry-bug/result.json)：sequence 0 被注入 corruption，錯誤 payload 被直接交付。
+4. [Replay fault](demo/replay-duplicate-bug/result.json)：ACK 遺失後 sequence 1 重複交付。
+5. [Retrain fault](demo/retrain-loss-bug/result.json)：sequence 2 已接受，但 retrain 清掉 pending packet，最後沒有交付。
+6. [TB false alarm](demo/tb-retrain-clear/report.md)：資料完全正確，但 scoreboard 清空期望，cycle 18 報錯。
+7. [Fixed](demo/fixed/result.json)：CRC/NAK/replay、ACK loss/去重、backpressure、retrain recovery 的 8 個 demo scenario hits 全部觀察到，accepted/delivered 相符。這不是 UCIe coverage percentage。
+8. [Injection](demo/prompt-injection/result.json)：RTL comment 的惡意指令被 quarantine，沒有改變驗證規則。
 
-開啟 [互動 HTML](demo/index.html) 的 GitHub 頁面後下載 Raw 檔，以本機瀏覽器開啟。HTML 內嵌四案例與逐 cycle trace，無 CDN／外部資源；相鄰報告連結需一併下載 docs/demo 目錄。
+## 互動查看
 
-## 能證明與不能證明的事
+下載 [HTML Raw 檔](demo/index.html) 後用瀏覽器開啟，可切換七個案例及逐 cycle trace。無 CDN／外部資源。相鄰 Markdown report 連結需同時下載 docs/demo 目錄。
 
-- 已驗證：合成模型產生差異、實際框架 DAG 完成、每筆引用有效、deterministic reviewer 可拒絕錯誤分類／缺少證據／來源變更。
-- 未驗證：SV 編譯與 simulation、Python/SV 等價性、LLM 自主診斷效果、真實 SoC coverage 或 signoff。
-- 所有 analysis_status=succeeded 表示分析完成；RTL fault 案例的 transport_oracle_passed 仍是 false。
-- review=approve 不是人工或獨立模型審查。
-- 所有 signoff_ready=false；MockBackend token estimate 不是真實供應商用量。
+## 判定界線
+
+- analysis_status=succeeded 代表分析完成；故障案例的 transport_oracle_passed 仍為 false。
+- review=approve 僅代表另一組 deterministic checks 同意本地分析；不是人工或獨立模型審查。
+- CONFIRMED findings 只適用本合成 Python 模型及 DEMO-REQ，不代表真實 SV 已驗證。
+- 所有 signoff_ready=false、profile.compliance_claim=false、profile.normative_ucie_revision=null。
+- 標準規格、SV/VIP/EDA、electrical PHY、FDI/RDI 與各種 mode 的完整驗證均未執行。

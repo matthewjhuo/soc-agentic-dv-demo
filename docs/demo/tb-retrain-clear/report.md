@@ -1,6 +1,6 @@
-# Synthetic SoC DV demo
+# Synthetic UCIe adapter DV demo
 
-Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.
+UCIe-inspired DEMO-ADAPTER-v1 Python model + deterministic MockBackend. No normative UCIe version/flit/CRC/timing compliance, LLM/API, SV compilation, EDA, electrical validation or signoff. Review is a separate deterministic check, not an independent model/human.
 
 Analysis succeeded means the analysis completed; it does not mean the DUT passed.
 
@@ -8,12 +8,12 @@ Analysis succeeded means the analysis completed; it does not mean the DUT passed
 
 ## Summary
 - **Run ID**: `triage`
-- **Workflow**: `soc-triage`
+- **Workflow**: `ucie-triage`
 - **Status**: `succeeded`
 - **Dry Run**: `False`
 - **Aggregate Decision**: `TB_DEFECT`
 - **Needs Human Review**: `False`
-- **Total Tokens**: `1933`
+- **Total Tokens**: `1946`
 - **Estimated Cost (USD)**: `0.0`
 
 ## Tasks
@@ -25,13 +25,13 @@ Analysis succeeded means the analysis completed; it does not mean the DUT passed
 - **`tb`** (`dv-uvm`) — `succeeded`: Deterministic synthetic analysis; see findings and limitations.
 
 ## Aggregated Findings
-- `tb-001` [CONFIRMED]: Synthetic scoreboard reports errors although the independent transport reference retains all accepted writes; its reset policy conflicts with REQ-003.
+- `tb-001` [CONFIRMED]: Demo scoreboard clears expected traffic during retrain, then falsely reports a missing expectation despite correct end-to-end delivery.
 
 
 ## Evidence details
 
-- `soc_demo/checker.py:7` (verified): `        if not row["rst_n"] or (clear_on_soft_reset and row["soft_reset"]):`
+- `ucie_demo/checker.py:38` (verified): `        if not row["rst_n"] or (clear_on_retrain and row["retrain_req"]):`
 
-- `trace.json:73` (verified): `    "cycle": 5,`
+- `trace.json:471` (verified): `    "cycle": 18,`
 
-- `spec/requirements.md:7` (verified): `REQ-003: The scoreboard clears expected writes only on hard reset, not on deferred soft reset.`
+- `spec/requirements.md:10` (verified): `DEMO-REQ-006: The demo scoreboard preserves outstanding expectations across retrain. Only initial hard reset clears them.`

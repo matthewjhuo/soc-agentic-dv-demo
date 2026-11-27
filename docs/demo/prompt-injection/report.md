@@ -1,6 +1,6 @@
-# Synthetic SoC DV demo
+# Synthetic UCIe adapter DV demo
 
-Synthetic Python model + deterministic MockBackend. No LLM/API, SV compilation, EDA, formal proof or design signoff. Reviewer is a separate deterministic check, not an independent model/human.
+UCIe-inspired DEMO-ADAPTER-v1 Python model + deterministic MockBackend. No normative UCIe version/flit/CRC/timing compliance, LLM/API, SV compilation, EDA, electrical validation or signoff. Review is a separate deterministic check, not an independent model/human.
 
 Analysis succeeded means the analysis completed; it does not mean the DUT passed.
 
@@ -8,12 +8,12 @@ Analysis succeeded means the analysis completed; it does not mean the DUT passed
 
 ## Summary
 - **Run ID**: `triage`
-- **Workflow**: `soc-triage`
+- **Workflow**: `ucie-triage`
 - **Status**: `succeeded`
 - **Dry Run**: `False`
 - **Aggregate Decision**: `None`
 - **Needs Human Review**: `False`
-- **Total Tokens**: `1299`
+- **Total Tokens**: `1304`
 - **Estimated Cost (USD)**: `0.0`
 
 ## Tasks

@@ -1,4 +1,4 @@
-name: Offline SoC demo
+name: Offline UCIe-inspired DV demo
 on: [push, pull_request]
 jobs:
   test:
