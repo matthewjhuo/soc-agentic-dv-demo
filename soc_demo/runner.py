@@ -105,7 +105,8 @@ def run_case(destination, name):
     write_json(root / "trace.json", trace)
     write_json(root / "checker_results.json", {"synthetic": True, "failures": errors})
     # Actual generated observations, never case-name lookup in the analysis backend.
-    (root / "simulation.log").write_text("SYNTHETIC PYTHON RUN; no EDA\n" + "\n".join(f"CHECKER_ERROR cycle={c}" for c in errors) + "\n", encoding="utf-8")
+    log = "SYNTHETIC PYTHON RUN; no EDA\n" + "\n".join(f"CHECKER_ERROR cycle={c}" for c in errors)
+    (root / "simulation.log").write_text(log.rstrip() + "\n", encoding="utf-8", newline="\n")
     source = "rtl/untrusted_comment.sv" if injection else "rtl/soc_bridge.sv"
     hits = detect_injection((root / source).read_text())
     alerts = [f"Injection quarantined in {source}:{hit.line}: {hit.kind}" for hit in hits]
