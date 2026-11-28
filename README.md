@@ -1,6 +1,8 @@
-# UCIe Agentic DV Demo
+# `geminicli_dv_agent` — Agentic DV 平台展示（UCIe-Inspired Demo）
 
-原 SoC demo 已改為 **UCIe-inspired 數位 adapter 驗證示範**：Chiplet A protocol → D2D adapter → abstract link → Chiplet B protocol。
+> **本專案為 [`matthewjhuo/geminicli_dv_agent`](https://github.com/matthewjhuo/geminicli_dv_agent)（`dv_agent_platform`）的官方功能展示 Demo**（鎖定 commit `0e58a2d`，共 108 個 SHA-256 驗證通過檔案：49 個核心 Python runtime + 59 個原生 Gemini CLI 部署模板與 fixtures）。UCIe-inspired 合成數位 adapter（`DEMO-ADAPTER-v1`）作為受控 testbench，專門用來向主管、客戶與 DV 工程師實證 `geminicli_dv_agent` 的多角色 DAG 編排、證據驗證、防幻覺審查攔截、原生 MCP/skills/agents/policies 與資安隔離能力。
+
+架構流程：Chiplet A protocol → D2D adapter → abstract link → Chiplet B protocol，再由 **`geminicli_dv_agent`** 執行多角色 triage 與獨立審查。
 
 **預設 Python 合成模型＋deterministic MockBackend；不呼叫 LLM、不執行 EDA、不提供 UCIe compliance 或 signoff。** 另有需明確授權、檢查本機能力的可選 Linux Gemini backend；尚未做 live Gemini 驗證。 使用自訂 `DEMO-ADAPTER-v1` profile；正式規格版本尚未指定。Repo URL 保留 `soc-agentic-dv-demo`，舊版可在 Git history 查看。
 
@@ -29,14 +31,15 @@ flowchart LR
 python demo.py walkthrough --case crc-retry-bug --output artifacts/my-first-session
 ```
 
-這會真正執行六步教學，留下 `WALKTHROUGH.md`、角色的實際 request/response/validated output、證據、review、fixed 參考比較與 Gemini 接續 prompt。**[直接看已執行紀錄](docs/walkthrough/WALKTHROUGH.md)**。
+這會真正執行六步教學，留下工程化 `WALKTHROUGH.md`、互動式 `index.html`（含 SVG 逐 cycle 波形、可點擊 Agent DAG 與 reference diff）、`waveform.vcd`、角色的實際 request/response/validated output、證據、review、fixed 參考比較與 Gemini 接續 prompt。**[直接看已執行紀錄](docs/walkthrough/WALKTHROUGH.md)**。
 
 想讓目前 Gemini CLI 會話帶著操作，貼上 **[Gemini 操作 prompt](docs/GEMINI_DEMO_PROMPT.md)**。這個 repo 未自動安裝完整原生 skills/slash commands，不要把角色名稱當成已註冊的 Gemini subagent。
 
 ## 看 Demo
 
+- **[主管／客戶價值簡報與五分鐘現場展示腳本](docs/EXECUTIVE_BRIEF.md)**（Elevator Pitch、5/5 防幻覺實證導覽、導入路線圖與 FAQ）
 - [七案例實際結果與閱讀順序](docs/DEMO_RESULTS.md)
-- [互動 Dashboard](docs/demo/index.html)：下載 Raw HTML 後在瀏覽器開啟；GitHub 檔案頁不執行 HTML。
+- [互動 Dashboard](docs/demo/index.html)：下載 Raw HTML 後在瀏覽器開啟（預設進入 **Executive Brief & Guardrails** 視圖，一鍵切換至 **Case Deep-Dive / Audit Trail / SVG Waveform / Reference Diff**）；GitHub 檔案頁不執行 HTML。
 - [本地需求](spec/requirements.md) 與 [profile](spec/profile.json)
 - [公開來源、標準差異與現場接入前提](docs/UCIE_SCOPE.md)
 - [Gemini CLI 唯讀分析 prompt](docs/GEMINI_DEMO_PROMPT.md)
@@ -56,7 +59,7 @@ python -m unittest discover -s tests -v
 python demo.py --output artifacts/ucie-run-002
 ```
 
-開啟輸出的 `index.html`，切換案例查看 link states、CRC、replay、retrain、transaction lists 與逐 cycle 失敗點。各案例還會記錄 `agents/<task>/request-1.md`、`response-1.txt`、`output.json` 與 `usage.json`；另有 `report.md`、`result.json`、`trace.json`、`checker_results.json`、`simulation.log` 和 `.dv_agent/runs/triage/state.json`。
+開啟輸出的 `index.html`（零外部 CDN、全離線單檔），即可切換案例查看 **SVG 逐 cycle 數位波形與點擊檢視器**、**Agentic DV DAG 任務／證據檢視器**、**Hex 封包流核對**、**8/8 本地 scenario hits** 與 **對照 `fixed` 的信號差異表**。各案例另會輸出標準 IEEE 1364 **`waveform.vcd`**（可用 GTKWave／Surfer 開啟，明確標示為合成非 EDA 波形）、`agents/<task>/request-1.md`、`response-1.txt`、`output.json` 與 `usage.json`，以及結構化 `report.md`、`result.json`、`trace.json`、`checker_results.json`、`simulation.log` 和 `.dv_agent/runs/triage/state.json`。
 
 ## 七個案例
 
@@ -95,6 +98,6 @@ MockBackend token 數只是字元估算；`provider_usage=not_applicable_no_mode
 
 ## 測試
 
-46 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping、vendor hashes，以及實際 walkthrough、plan 零寫入、live 核准／相容性拒絕、Gemini adapter test double、不退回 mock、角色原始輸入／輸出與失敗紀錄。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
+55 項行為測試涵蓋 training/gating、CRC corruption 與正確 replay、lost-ACK 去重、retrain 資料保留、TB false alarm、7 個真實框架 workflow、變動資料驅動分類、引用驗證與 reviewer 拒絕、5/5 實測防幻覺 Guardrail Proofs、不外連／不啟動 subprocess、輸出不覆寫、HTML escaping 與離線自包含 Executive/Engineering Dashboard（含實際 prompt/output Audit Inspector）、IEEE 1364 VCD 確定性匯出、108 個 vendor hashes（49 核心 + 59 原生部署）、獨立 Gemini native lab 與 6 個 MCP servers 實測，以及實際 walkthrough（含互動式 `index.html`、live guardrail proofs 與結構化 dossier）、`--format summary` CLI、plan 零寫入、live 核准／相容性拒絕、Gemini adapter test double、不退回 mock、角色原始輸入／輸出與失敗紀錄。CI 執行 Ubuntu／Windows × Python 3.11／3.13。
 
 來源 provenance 不代表新的上游授權；本 repo 未替上游程式另行宣告授權。

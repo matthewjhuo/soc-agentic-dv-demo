@@ -170,5 +170,45 @@ class SessionBehavior(unittest.TestCase):
             code=cli(['run','--output',str(self.root/'bad'),'--token-budget','-1'])
         self.assertNotEqual(code,0);self.assertFalse((self.root/'bad').exists())
 
+    def test_walkthrough_generates_interactive_dashboard_vcd_and_dossier(self):
+        with patch('subprocess.Popen',side_effect=AssertionError('Unexpected process')),patch('socket.socket',side_effect=AssertionError('Unexpected network')),patch('sys.stdout',new_callable=io.StringIO):
+            root=walkthrough(self.root/'pro-session')
+        self.assertTrue((root/'index.html').is_file())
+        self.assertTrue((root/'failure/waveform.vcd').is_file())
+        self.assertTrue((root/'reference/waveform.vcd').is_file())
+        html_text=(root/'index.html').read_text(encoding='utf-8')
+        self.assertIn('failure/',html_text)
+        self.assertIn('reference/',html_text)
+        self.assertIn('crc-retry-bug',html_text)
+        self.assertIn('wt-guard-wrong-cls',html_text)
+        self.assertIn('wt-guard-no-evidence',html_text)
+        md_text=(root/'WALKTHROUGH.md').read_text(encoding='utf-8')
+        self.assertIn('```mermaid',md_text)
+        self.assertIn('Failure-Window Trace Excerpt',md_text)
+        self.assertIn('<details>',md_text)
+
+    def test_executive_brief_exists_with_honest_scope_boundaries(self):
+        brief=(ROOT/'docs/EXECUTIVE_BRIEF.md').read_text(encoding='utf-8')
+        self.assertIn('https://github.com/matthewjhuo/geminicli_dv_agent',brief)
+        self.assertIn('signoff_ready=false',brief)
+        self.assertIn('EvidenceVerifier',brief)
+        self.assertIn('tb-retrain-clear',brief)
+        self.assertIn('prompt-injection',brief)
+        doc=doctor()
+        self.assertEqual(doc['framework']['repository'],'https://github.com/matthewjhuo/geminicli_dv_agent')
+        self.assertEqual(doc['framework']['vendored_files'],49)
+
+    def test_cli_summary_format_preserves_default_json_and_renders_human_text(self):
+        buf=io.StringIO()
+        with patch('sys.stdout',buf):
+            code=cli(['doctor','--format','summary'])
+        self.assertEqual(code,0)
+        self.assertIn('Default backend: mock',buf.getvalue())
+        buf2=io.StringIO()
+        with patch('sys.stdout',buf2):
+            code2=cli(['plan','--case','crc-retry-bug','--format','summary'])
+        self.assertEqual(code2,0)
+        self.assertIn('DAG Levels:',buf2.getvalue())
+
 
 if __name__=='__main__':unittest.main()

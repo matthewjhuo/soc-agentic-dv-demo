@@ -1,6 +1,6 @@
-# 實際操作 Agentic DV：從問題到分工、證據、審查
+# 實際操作 `geminicli_dv_agent`：從問題到分工、證據、審查
 
-這份教學的主角是「如何使用框架」，UCIe 是用來練習的合成 testbench。先跑離線版本熟悉操作，再依本機能力選擇目前 Gemini 會話或可選的 headless Gemini backend。
+這份教學的主角是「如何使用 **[`matthewjhuo/geminicli_dv_agent`](https://github.com/matthewjhuo/geminicli_dv_agent)**（`dv_agent_platform`）」，UCIe 是用來練習的合成 testbench。先跑離線版本熟悉操作，再依本機能力選擇目前 Gemini 會話或可選的 headless Gemini backend。
 
 本 repo 已隨附固定 Python runtime，不需 pip 或另外下載。這不等於完整 Gemini 原生 skills/agents/slash commands 已安裝；`dv-rtl` 等在此是 Python 任務角色／JSON 契約名稱，不能假稱 `/dv:debug` 已能直接使用。
 
@@ -21,7 +21,9 @@ python demo.py walkthrough --case crc-retry-bug --output artifacts/my-first-sess
 5. 執行 fixed 參考 fixture。
 6. 比較並產生 Gemini 接續分析 prompt。
 
-完成後開啟 `artifacts/my-first-session/WALKTHROUGH.md`。也可先看 [已執行的完整紀錄](walkthrough/WALKTHROUGH.md)。所有輸出目錄必須是新的；重跑請改用 `artifacts/my-second-session`，不會自動刪除／覆寫既有資料。
+完成後可開啟 `artifacts/my-first-session/WALKTHROUGH.md`（結構化工程導覽＋可摺疊完整 JSON）或以瀏覽器開啟 `artifacts/my-first-session/index.html`（互動式 SVG 波形、Agent DAG 與參考差異檢視器），亦可用 GTKWave／Surfer 開啟 `failure/waveform.vcd`。也可先看 [已執行的完整紀錄](walkthrough/WALKTHROUGH.md)。所有輸出目錄必須是新的；重跑請改用 `artifacts/my-second-session`，不會自動刪除／覆寫既有資料。
+
+> 提示：`doctor`、`plan`、`inspect`、`compare` 預設輸出機器可讀 JSON；加上 `--format summary` 可輸出精簡人類可讀摘要。
 
 這條路線用 deterministic MockBackend 教操作與框架行為，不展示 LLM 語意理解能力。使用者問題會進入真實 prompt，但 mock 的答案由固定 trace 分析規則產生。
 

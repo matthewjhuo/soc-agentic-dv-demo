@@ -1,8 +1,10 @@
-# UCIe-inspired Demo 實際結果
+# `geminicli_dv_agent` Demo 實際結果（UCIe-Inspired Testbed）
 
-先看 **[Agentic DV 操作教學](USING_AGENTIC_DV.md)** 與 **[真實 walkthrough 紀錄](walkthrough/WALKTHROUGH.md)**，了解如何提出問題、分工、檢查輸入／輸出、核對證據與審查。以下七案例是結果 gallery。
+> 本頁呈現 **[`matthewjhuo/geminicli_dv_agent`](https://github.com/matthewjhuo/geminicli_dv_agent)**（commit `0e58a2d`）在 7 個受控合成案例與 5 項對抗把關驗證上的實際輸出。
 
-Python 3.13.5／Windows：46 項行為測試通過，7 個實際 framework DAG 完成。沒有 LLM 或 EDA 呼叫。本地 DEMO-ADAPTER-v1 不提供任何 UCIe revision compliance。
+先看 **[主管／客戶價值簡報與展示腳本](EXECUTIVE_BRIEF.md)**、**[Agentic DV 操作教學](USING_AGENTIC_DV.md)** 與 **[真實 walkthrough 紀錄](walkthrough/WALKTHROUGH.md)**，了解 `geminicli_dv_agent` 的平台治理價值以及如何提出問題、分工、檢查輸入／輸出、核對證據與審查。以下七案例是結果 gallery。
+
+Python 3.13.5／Windows：55 項行為測試通過（含原生 Gemini Lab 與 6 MCP servers 測試），7 個實際 framework DAG 與 5/5 防幻覺 Guardrail Proofs 完成。沒有 LLM 或 EDA 呼叫。本地 DEMO-ADAPTER-v1 不提供任何 UCIe revision compliance。
 
 | 案例 | 分類 | Transport oracle | Protocol 失敗規則 | TB 失敗 cycle |
 | --- | --- | --- | --- | --- |
@@ -27,7 +29,7 @@ Python 3.13.5／Windows：46 項行為測試通過，7 個實際 framework DAG �
 
 ## 互動查看
 
-下載 [HTML Raw 檔](demo/index.html) 後用瀏覽器開啟，可切換七個案例及逐 cycle trace。無 CDN／外部資源。相鄰 Markdown report 連結需同時下載 docs/demo 目錄。
+下載 [HTML Raw 檔](demo/index.html) 後用瀏覽器開啟，可切換七個案例檢視 **互動式 SVG 數位波形（含點擊 Cycle Inspector 與跳轉首個失敗週期）**、**Agentic DV DAG 節點與 SHA-256 引用證據**、**Hex 封包流**及 **對照 `fixed` 的週期差異表**。無 CDN／外部資源。各案例亦附標準 IEEE 1364 `waveform.vcd`（可用 GTKWave／Surfer 開啟，合成非 EDA）。相鄰 Markdown report 與 VCD 連結需同時下載 `docs/demo` 目錄。
 
 ## 判定界線
 

@@ -26,7 +26,7 @@
       "calls": 1,
       "input_tokens": 6162,
       "output_tokens": 306,
-      "latency_s": 0.002
+      "latency_s": 0.001
     },
     "dv-uvm": {
       "calls": 1,
@@ -38,7 +38,7 @@
       "calls": 1,
       "input_tokens": 7057,
       "output_tokens": 90,
-      "latency_s": 0.013
+      "latency_s": 0.01
     }
   },
   "records": [
@@ -47,9 +47,9 @@
       "task_id": "collect",
       "input_tokens": 878,
       "output_tokens": 78,
-      "latency_s": 2.4557113647460938e-05,
+      "latency_s": 2.002716064453125e-05,
       "model": "mock",
-      "ts": 1795799896.434056,
+      "ts": 1795833179.0266109,
       "estimated": true
     },
     {
@@ -57,9 +57,9 @@
       "task_id": "rtl",
       "input_tokens": 7367,
       "output_tokens": 306,
-      "latency_s": 0.004415035247802734,
+      "latency_s": 0.003711223602294922,
       "model": "mock",
-      "ts": 1795799896.4859128,
+      "ts": 1795833179.0756671,
       "estimated": true
     },
     {
@@ -67,9 +67,9 @@
       "task_id": "sva",
       "input_tokens": 6162,
       "output_tokens": 306,
-      "latency_s": 0.0016274452209472656,
+      "latency_s": 0.0009577274322509766,
       "model": "mock",
-      "ts": 1795799896.4870656,
+      "ts": 1795833179.0892437,
       "estimated": true
     },
     {
@@ -77,9 +77,9 @@
       "task_id": "tb",
       "input_tokens": 6967,
       "output_tokens": 76,
-      "latency_s": 0.00045943260192871094,
+      "latency_s": 0.0003218650817871094,
       "model": "mock",
-      "ts": 1795799896.5064874,
+      "ts": 1795833179.0952454,
       "estimated": true
     },
     {
@@ -87,9 +87,9 @@
       "task_id": "review",
       "input_tokens": 7057,
       "output_tokens": 90,
-      "latency_s": 0.012568235397338867,
+      "latency_s": 0.010112285614013672,
       "model": "mock",
-      "ts": 1795799896.5712173,
+      "ts": 1795833179.1546018,
       "estimated": true
     }
   ]

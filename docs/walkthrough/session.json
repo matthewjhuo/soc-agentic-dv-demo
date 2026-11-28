@@ -5,6 +5,25 @@
       "step": 1,
       "title": "Doctor: Python/framework; MOCK mode, no EDA/model",
       "details": {
+        "framework": {
+          "name": "geminicli_dv_agent",
+          "package": "dv_agent_platform",
+          "repository": "https://github.com/matthewjhuo/geminicli_dv_agent",
+          "commit": "0e58a2d81a0acfc306c6bc5abfc4b6c03ac9351c",
+          "commit_short": "0e58a2d",
+          "vendored_files": 49,
+          "deployment_files": 59,
+          "total_verified_files": 108,
+          "modules_exercised": [
+            "dv_agent_platform.config.FrameworkConfig",
+            "dv_agent_platform.orchestrator.runner.Orchestrator",
+            "dv_agent_platform.orchestrator.task_graph.TaskGraph",
+            "dv_agent_platform.orchestrator.evidence.EvidenceVerifier",
+            "dv_agent_platform.orchestrator.reports.render_run_report",
+            "dv_agent_platform.security.untrusted",
+            "dv_agent_platform.security.redact"
+          ]
+        },
         "python": "3.13.5",
         "python_supported": true,
         "framework_import": "available",

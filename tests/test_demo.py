@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT/'vendor/framework/src'))
 from ucie_demo.model import simulate, demo_crc
 from ucie_demo.checker import protocol_failures, scoreboard_failures, coverage
 from ucie_demo.runner import CASES, run_case, run_all, independent_review, dashboard
+from ucie_demo.vcd import render_vcd
 from dv_agent_platform.orchestrator.evidence import EvidenceVerifier
 
 
@@ -208,6 +209,73 @@ class UCIeDemoBehavior(unittest.TestCase):
         for words in [(True,),(-1,),(2**32,)]:
             with self.assertRaises(ValueError):simulate(words=words)
         with self.assertRaises(ValueError):protocol_failures([])
+
+    def test_vcd_export_is_valid_deterministic_and_marks_failures(self):
+        trace, _ = simulate('crc')
+        pf = protocol_failures(trace)
+        sb = scoreboard_failures(trace)
+        vcd_a = render_vcd(trace, protocol_failures=pf, scoreboard_failures=sb)
+        vcd_b = render_vcd(trace, protocol_failures=pf, scoreboard_failures=sb)
+        self.assertEqual(vcd_a, vcd_b)
+        self.assertIn('$timescale 1ns $end', vcd_a)
+        self.assertIn('$scope module ucie_demo_top $end', vcd_a)
+        self.assertIn('$enddefinitions $end', vcd_a)
+        self.assertIn('$dumpvars', vcd_a)
+        self.assertIn('NOT EDA/SV simulation', vcd_a)
+        # Failure pulse on cycle 7 (70ns) for protocol_fail (9) and scoreboard_fail (:)
+        self.assertIn('#70\n1!\n', vcd_a)
+        self.assertIn('19\n1:', vcd_a)
+        with self.assertRaises(ValueError):
+            render_vcd([])
+
+    def test_case_artifacts_include_vcd_task_summaries_and_structured_report(self):
+        result = run_case(self.root / 'crc', 'crc-retry-bug')
+        self.assertTrue((self.root / 'crc/waveform.vcd').is_file())
+        self.assertEqual(result['dag_levels'], [['collect'], ['rtl', 'sva', 'tb'], ['aggregate'], ['review']])
+        self.assertEqual(set(result['tasks']), {'collect', 'rtl', 'tb', 'sva', 'aggregate', 'review'})
+        self.assertEqual(result['tasks']['review']['review_verdict'], 'approve')
+        report_text = (self.root / 'crc/report.md').read_text(encoding='utf-8')
+        self.assertIn('## Executive Verdict', report_text)
+        self.assertIn('## End-to-End Transaction Streams', report_text)
+        self.assertIn('## Observed Failure Timeline', report_text)
+        self.assertIn('0x000000A0', report_text)
+        self.assertIn('waveform.vcd', report_text)
+
+    def test_dashboard_is_offline_self_contained_with_waveform_dag_and_diff(self):
+        results = run_all(self.root / 'gallery')
+        page = (self.root / 'gallery/index.html').read_text(encoding='utf-8')
+        self.assertEqual(len(results), 7)
+        repo_url = 'https://github.com/matthewjhuo/geminicli_dv_agent'
+        self.assertIn(repo_url, page)
+        self.assertIn('0e58a2d', page)
+        self.assertNotIn('https://', page.replace(repo_url, ''))
+        self.assertNotIn('http://', page.replace('http://www.w3.org/2000/svg', ''))
+        self.assertNotIn('<script src=', page)
+        self.assertNotIn('<link ', page)
+        self.assertIn('FRAMEWORK SHOWCASE', page)
+        self.assertIn('Executive Brief & Guardrails', page)
+        self.assertIn('Live-Executed Governance & Anti-Hallucination Proof', page)
+        self.assertIn('Actual Redacted Prompt (request-1.md)', page)
+        self.assertIn('Interactive Timing Waveform (SVG)', page)
+        self.assertIn('Agentic DV Orchestrator DAG', page)
+        self.assertIn('Reference Diff vs. fixed', page)
+        self.assertIn('SIGNOFF READY: FALSE', page)
+
+    def test_guardrail_proofs_genuinely_block_adversarial_inputs_and_capture_audit_trail(self):
+        results = run_all(self.root / 'gov')
+        proofs_path = self.root / 'gov/guardrail_proofs.json'
+        self.assertTrue(proofs_path.is_file())
+        proofs = json.loads(proofs_path.read_text(encoding='utf-8'))
+        self.assertEqual(len(proofs), 5)
+        self.assertTrue(all(p['passed'] for p in proofs))
+        self.assertEqual([p['verdict'] for p in proofs[:4]], ['reject'] * 4)
+        self.assertEqual(proofs[4]['verdict'], 'quarantined')
+        self.assertTrue(all(p['issues'] for p in proofs))
+        # Verify real redacted prompt preview and structured output are captured for audit inspection
+        crc = next(r for r in results if r['case'] == 'crc-retry-bug')
+        self.assertIn('AGENT_ROLE: dv-rtl', crc['tasks']['rtl']['request_preview'])
+        self.assertEqual(crc['tasks']['rtl']['output_json']['classification'], 'RTL_DEFECT')
+        self.assertIn('elapsed_s', crc['tasks']['rtl']['call_meta'])
 
 
 if __name__=='__main__':unittest.main()

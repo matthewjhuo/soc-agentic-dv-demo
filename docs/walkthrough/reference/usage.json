@@ -20,13 +20,13 @@
       "calls": 1,
       "input_tokens": 7367,
       "output_tokens": 76,
-      "latency_s": 0.001
+      "latency_s": 0.0
     },
     "dv-sva": {
       "calls": 1,
       "input_tokens": 6161,
       "output_tokens": 76,
-      "latency_s": 0.001
+      "latency_s": 0.0
     },
     "dv-uvm": {
       "calls": 1,
@@ -38,7 +38,7 @@
       "calls": 1,
       "input_tokens": 6045,
       "output_tokens": 90,
-      "latency_s": 0.011
+      "latency_s": 0.01
     }
   },
   "records": [
@@ -47,9 +47,9 @@
       "task_id": "collect",
       "input_tokens": 868,
       "output_tokens": 78,
-      "latency_s": 2.7894973754882812e-05,
+      "latency_s": 2.4080276489257812e-05,
       "model": "mock",
-      "ts": 1795799896.6897607,
+      "ts": 1795833179.347336,
       "estimated": true
     },
     {
@@ -57,9 +57,9 @@
       "task_id": "rtl",
       "input_tokens": 7367,
       "output_tokens": 76,
-      "latency_s": 0.0005147457122802734,
+      "latency_s": 0.00034165382385253906,
       "model": "mock",
-      "ts": 1795799896.7396038,
+      "ts": 1795833179.3956277,
       "estimated": true
     },
     {
@@ -67,9 +67,9 @@
       "task_id": "sva",
       "input_tokens": 6161,
       "output_tokens": 76,
-      "latency_s": 0.0005781650543212891,
+      "latency_s": 0.0003933906555175781,
       "model": "mock",
-      "ts": 1795799896.7539945,
+      "ts": 1795833179.4093053,
       "estimated": true
     },
     {
@@ -77,9 +77,9 @@
       "task_id": "tb",
       "input_tokens": 6963,
       "output_tokens": 76,
-      "latency_s": 0.000453948974609375,
+      "latency_s": 0.0003173351287841797,
       "model": "mock",
-      "ts": 1795799896.760643,
+      "ts": 1795833179.4147484,
       "estimated": true
     },
     {
@@ -87,9 +87,9 @@
       "task_id": "review",
       "input_tokens": 6045,
       "output_tokens": 90,
-      "latency_s": 0.01063394546508789,
+      "latency_s": 0.009606599807739258,
       "model": "mock",
-      "ts": 1795799896.8184268,
+      "ts": 1795833179.4719453,
       "estimated": true
     }
   ]
