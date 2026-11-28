@@ -1,8 +1,10 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -25,6 +27,13 @@ class NativeLabTests(unittest.TestCase):
             for pattern, count in [("skills/*/SKILL.md",8),("agents/*.md",9),("commands/dv/*.toml",12)]:
                 self.assertEqual(len(list(assets.glob(pattern))),count)
             servers = json.loads((assets / "settings.json").read_text())["mcpServers"]
+            rules = tomllib.loads((assets / "policies/80-demo.toml").read_text())["rule"]
+            parsed_tools = rules[0]["toolName"]
+            self.assertIn("mcp_dv-vcs_parse_log", parsed_tools)
+            self.assertIn("activate_skill", parsed_tools)
+            agent_pattern = rules[2]["argsPattern"]
+            self.assertIsNotNone(re.search(agent_pattern, '{"agent_name": "dv-review"}'))
+            self.assertIsNone(re.search(agent_pattern, '{"agent_name": "generalist"}'))
             for name, server in servers.items():
                 self.assertNotIn("PYTHONPATH", server["env"])
                 req = [dict(jsonrpc="2.0", id=1, method="tools/list")]

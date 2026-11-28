@@ -46,7 +46,20 @@ def prepare(root):
         settings["hooks"][event][0]["hooks"][0]["command"] = f'python ".gemini/hooks/{filename}.py"'
     settings_file.write_text(json.dumps(settings,indent=2),encoding="utf-8")
     roles = sorted(p.stem for p in (root/".gemini/agents").glob("*.md"))
-    policy = '[[rule]]\ntoolName = '+json.dumps([*roles, "activate_skill"])+'\ndecision = "allow"\npriority = 600\n\n[[rule]]\ntoolName = ["write_file","replace","run_shell_command","exit_plan_mode"]\ndecision = "deny"\npriority = 998\n'
+    read_tools = ["activate_skill"] + [
+        f"mcp_{server}_{tool}" for server, tools in allowed.items() for tool in tools
+    ]
+    agent_pattern = r'"agent_name":\s*"(' + "|".join(roles) + ')"'
+    policy = (
+        f"[[rule]]\ntoolName = {json.dumps(roles + read_tools)}\n"
+        'decision = "allow"\npriority = 600\n\n'
+        '[[rule]]\ntoolName = "invoke_agent"\ndecision = "deny"\npriority = 700\n\n'
+        '[[rule]]\ntoolName = "invoke_agent"\n'
+        f"argsPattern = {json.dumps(agent_pattern)}\n"
+        'decision = "allow"\npriority = 710\n\n'
+        '[[rule]]\ntoolName = ["write_file","replace","run_shell_command","exit_plan_mode"]\n'
+        'decision = "deny"\npriority = 998\n'
+    )
     (root/".gemini/policies/80-demo.toml").write_text(policy,encoding="utf-8")
     (root/"dv_project.json").write_text(json.dumps(dict(project_id="ucie-lab",dry_run=True,adapter_mode="mock",allow_external_upload=False)),encoding="utf-8")
     (root/"GEMINI.md").write_text("Use only this synthetic workspace and project DV specialists. Read spec/requirements.md. A and B are separate Python runs. Each JSONL line is one cycle. RTL and SVA are illustrations. Never infer normative UCIe compliance. Do not edit, use shell, access credentials, or run EDA. Use the registered read-only DV tools and independent dv-review. Report unavailable calls explicitly.\n",encoding="utf-8")
