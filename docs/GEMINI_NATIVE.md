@@ -22,6 +22,8 @@ gemini --approval-mode plan --policy .gemini/policies
 
 展示者核對 A.log 第 2 行及兩份 JSONL 第 8 行。cycle 7 的 CRC 錯誤在兩組都出現，但只有 A 交付壞資料。繼續看 B 如何 NAK 並重送。這是 Python adapter 的本地需求，SV 只供閱讀。命令交由目前 Gemini 會話處理。Python DAG 的可重播對照另見 [離線教學](USING_AGENTIC_DV.md)。
 
+若使用熟悉的合成工作區執行 headless 驗收，請在啟動 CLI 前將目前程序的 `GEMINI_CLI_TRUST_WORKSPACE` 設為 `true`。互動模式可直接確認該工作區的信任提示。Gemini CLI 0.68.0 會攔截 MCP 設定中的 `PYTHONPATH`。本版本以固定的 `native_mcp.py` 啟動 vendored runtime。已生成的工作區可用新的輸出路徑重建。
+
 本 lab 安裝原框架的 project-template 並套用 demo 專用 GEMINI.md、dv_project.json、主機路徑、MCP 唯讀工具清單及 plan-mode DV 代理 policy。*.example.json 屬上游範例。全域設定未安裝。ADO/JIRA/P4 使用 mock。此模式的 Gemini 模型用量由 CLI 與公司服務管理。若要核對 live 操作，可檢視本次會話的工具回傳與工作區 .dv_agent/logs/tool_audit.jsonl。
 
 ## 本機實測紀錄

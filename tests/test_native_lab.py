@@ -26,6 +26,7 @@ class NativeLabTests(unittest.TestCase):
                 self.assertEqual(len(list(assets.glob(pattern))),count)
             servers = json.loads((assets / "settings.json").read_text())["mcpServers"]
             for name, server in servers.items():
+                self.assertNotIn("PYTHONPATH", server["env"])
                 req = [dict(jsonrpc="2.0", id=1, method="tools/list")]
                 if name == "dv-vcs":
                     for i, case in enumerate("AB", 2):

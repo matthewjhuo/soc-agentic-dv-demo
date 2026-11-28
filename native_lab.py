@@ -33,8 +33,12 @@ def prepare(root):
     settings_file = root / ".gemini/settings.json"
     settings = json.loads(settings_file.read_text())
     for server in settings["mcpServers"].values():
-        server.update(command=sys.executable, cwd=str(root))
-        server["env"].update(PYTHONPATH=str(FW / "src"), DV_PROJECT_ROOT=str(root), DV_AGENT_DRY_RUN="true", PYTHONUTF8="1")
+        profile = server["args"][-1]
+        server.update(command=sys.executable, cwd=str(root),
+                      args=["-I", "-X", "utf8", str(ROOT / "native_mcp.py"), profile,
+                            "--project-root", str(root)])
+        server["env"].pop("PYTHONPATH", None)
+        server["env"].update(DV_AGENT_DRY_RUN="true", DV_ALLOW_EXTERNAL_UPLOAD="false")
     allowed = {"dv-vcs":["parse_log","inspect_sv_context"], "dv-verdi":["suggest_window"], "dv-regression":["cluster_failures"], "dv-p4":["status"], "dv-jira":["get_issue"], "dv-ado":["get_work_item"]}
     for name, server in settings["mcpServers"].items():
         server["includeTools"] = allowed[name]
@@ -42,7 +46,7 @@ def prepare(root):
         settings["hooks"][event][0]["hooks"][0]["command"] = f'python ".gemini/hooks/{filename}.py"'
     settings_file.write_text(json.dumps(settings,indent=2),encoding="utf-8")
     roles = sorted(p.stem for p in (root/".gemini/agents").glob("*.md"))
-    policy = '[[rule]]\ntoolName = '+json.dumps(roles)+'\ndecision = "allow"\npriority = 600\n\n[[rule]]\ntoolName = ["write_file","replace","run_shell_command","exit_plan_mode"]\ndecision = "deny"\npriority = 998\n'
+    policy = '[[rule]]\ntoolName = '+json.dumps([*roles, "activate_skill"])+'\ndecision = "allow"\npriority = 600\n\n[[rule]]\ntoolName = ["write_file","replace","run_shell_command","exit_plan_mode"]\ndecision = "deny"\npriority = 998\n'
     (root/".gemini/policies/80-demo.toml").write_text(policy,encoding="utf-8")
     (root/"dv_project.json").write_text(json.dumps(dict(project_id="ucie-lab",dry_run=True,adapter_mode="mock",allow_external_upload=False)),encoding="utf-8")
     (root/"GEMINI.md").write_text("Use only this synthetic workspace and project DV specialists. Read spec/requirements.md. A and B are separate Python runs. Each JSONL line is one cycle. RTL and SVA are illustrations. Never infer normative UCIe compliance. Do not edit, use shell, access credentials, or run EDA. Use the registered read-only DV tools and independent dv-review. Report unavailable calls explicitly.\n",encoding="utf-8")
