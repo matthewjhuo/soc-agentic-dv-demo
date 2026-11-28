@@ -31,3 +31,9 @@ gemini --approval-mode plan --policy .gemini/policies
 Gemini CLI 0.68.0 收到 /dv:triage，在一次已授權的 headless 會話中成功讀取規格、兩份 log 與兩份 trace，指出 A 的 cycle 7 在 CRC 錯誤時交付資料並回 ACK。工具事件顯示 activate_skill 回傳 tool_not_registered。invoke_agent 的實際目標為 codebase_investigator，雖然其 prompt 要求扮演 dv-debug。模型服務之後回報每分鐘請求配額超限，已停止重試。此次沒有取得 dv-review verdict 或 live MCP parse_log 回應。
 
 展示時先確認工作區信任狀態、/skills list、/agents list 和 /mcp。若無法選到指定角色或 skill，請停在該步並列出缺項。不要讓內建代理扮演同名角色後當作框架代理成功。上面的操作採互動模式，允許使用者檢視 skill 啟用提示。離線測試另已從生成的設定啟動六個 MCP servers 並實際解析兩份 log。
+
+## 2026-11-28 真實 CLI 複驗
+
+- 在啟動 CLI 前信任本次合成工作區後，真實模型會話成功呼叫 activate_skill，載入 dv-regression-debug。AfterTool hook 寫入工具稽核紀錄。
+- 查出 MCP 斷線由 CLI 攔截 PYTHONPATH 引起。改用固定的 Python 入口後，Gemini CLI 的 mcp list 顯示六個 server 均為 Connected。同一版本的 agent 載入器讀取九個 DV 定義，回報零個載入錯誤。
+- 最終 policy 在 plan mode 明確放行已配置的唯讀 MCP 工具和專案 DV 代理。模型服務在最終複驗回報 gemini-3-flash 每分鐘配額超限。完整驗收仍需同一場真實模型會話回傳 parse_log、dv-debug 及 dv-review 結果。
