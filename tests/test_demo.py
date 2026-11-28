@@ -133,7 +133,7 @@ class UCIeDemoBehavior(unittest.TestCase):
             self.assertEqual(r['eda_calls'],0)
             self.assertEqual(r['model_api_calls'],0)
             self.assertEqual(r['transport_oracle_passed'],i>=4)
-            state=json.loads((self.root/'all'/r['case']/'.dv_agent/runs/triage/state.json').read_text())
+            state=json.loads((self.root/'all'/r['case']/'.dv_agent/runs/triage/state.json').read_text(encoding='utf-8'))
             self.assertEqual(state['graph']['levels'],[['collect'],['rtl','sva','tb'],['aggregate'],['review']])
             self.assertTrue(all(t['status']=='succeeded' for t in state['tasks'].values()))
             self.assertEqual(state['usage']['reserved_tokens'],0)

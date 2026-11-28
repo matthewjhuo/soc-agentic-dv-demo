@@ -17,7 +17,11 @@ flowchart LR
     Review --> Report[Markdown + interactive HTML]
 ```
 
-## 先學會使用 Agentic DV
+## 主展示：在 Gemini CLI 使用完整 Agentic DV 驗 UCIe
+
+從 [原生 Gemini 操作手冊](docs/GEMINI_NATIVE.md) 開始。執行 `python native_lab.py artifacts/ucie-tb` 建立獨立 testbench，從該目錄啟動 Gemini，依序展示需求規劃、CRC triage、獨立審查與 coverage。
+
+## Python DAG 離線對照
 
 **[逐步操作教學：doctor → plan → run → inspect → compare](docs/USING_AGENTIC_DV.md)**
 
