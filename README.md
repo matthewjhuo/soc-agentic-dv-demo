@@ -38,6 +38,7 @@ python demo.py walkthrough --case crc-retry-bug --output artifacts/my-first-sess
 ## 看 Demo
 
 - **[🌐 線上互動展示入口（GitHub Pages）](https://matthewjhuo.github.io/soc-agentic-dv-demo/)**：一鍵直達 **[七案例主管／工程互動看板](https://matthewjhuo.github.io/soc-agentic-dv-demo/demo/)** 與 **[六步 Walkthrough 看板](https://matthewjhuo.github.io/soc-agentic-dv-demo/walkthrough/)**（無需下載即可在瀏覽器體驗）
+- **[📊 10 頁主管／客戶專業介紹簡報（.pptx）](https://matthewjhuo.github.io/soc-agentic-dv-demo/presentations/geminicli_dv_agent_showcase.pptx)**（Repo 路徑：[docs/presentations/geminicli_dv_agent_showcase.pptx](docs/presentations/geminicli_dv_agent_showcase.pptx)，含雙軌架構圖、Cycle 7 波形圖與全頁演講備忘稿）
 - **[主管／客戶價值簡報與五分鐘現場展示腳本](docs/EXECUTIVE_BRIEF.md)**（Elevator Pitch、5/5 防幻覺實證導覽、導入路線圖與 FAQ）
 - [七案例實際結果與閱讀順序](docs/DEMO_RESULTS.md)
 - [離線互動 Dashboard 原始檔](docs/demo/index.html)：下載 Raw HTML 後亦可在無網路環境直接開啟（預設進入 **Executive Brief & Guardrails** 視圖，一鍵切換至 **Case Deep-Dive / Audit Trail / SVG Waveform / Reference Diff**）。

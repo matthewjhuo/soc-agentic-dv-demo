@@ -2,6 +2,7 @@
 
 > **展示主角**：[**`matthewjhuo/geminicli_dv_agent`**](https://github.com/matthewjhuo/geminicli_dv_agent)（`dv_agent_platform`，鎖定 commit `0e58a2d`，共 108 個 SHA-256 驗證檔案：49 核心 Python runtime + 59 原生 Gemini CLI 部署資產）。
 > **兩種展示模式**：(1) 本離線看板與 Python DAG 對照（零網路／零帳單／100% 可重現）；(2) **[原生 Gemini CLI 獨立 Lab 操作手冊](GEMINI_NATIVE.md)**（`python native_lab.py artifacts/ucie-tb`，含 8 skills、9 agents、12 `/dv:*` commands 與 6 MCP servers）。
+> **搭配簡報投影片**：可直接下載 10 頁專業介紹簡報 **[geminicli_dv_agent_showcase.pptx](presentations/geminicli_dv_agent_showcase.pptx)**（或線上連結：[GitHub Pages 直接下載](https://matthewjhuo.github.io/soc-agentic-dv-demo/presentations/geminicli_dv_agent_showcase.pptx)，每頁皆含演講備忘稿）。
 > **簡報核心定位**：本 Demo 專門展示 **`geminicli_dv_agent`** 的多角色 DAG 編排、防幻覺證據驗證、獨立審查攔截、資安隔離與稽核能力；UCIe-inspired `DEMO-ADAPTER-v1` 是受控、可重現的合成 testbench。本離線展示不呼叫外部 LLM/EDA、不宣稱 UCIe compliance 或 signoff（所有案例 `signoff_ready=false`）。
 
 ---
