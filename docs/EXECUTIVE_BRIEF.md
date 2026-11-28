@@ -29,7 +29,7 @@
 
 ## 2. 五分鐘現場展示腳本（Live Demo Storyboard）
 
-直接以瀏覽器開啟 **[互動展示看板](demo/index.html)**（全離線單檔，無需網路或外部 CDN），依下列 5 步講解最順暢：
+直接開啟 **[線上互動展示看板（GitHub Pages）](https://matthewjhuo.github.io/soc-agentic-dv-demo/demo/)** 或本機離線開啟 **[docs/demo/index.html](demo/index.html)**（全離線單檔，無需外部 CDN），依下列 5 步講解最順暢：
 
 ### Step 1（1 分鐘）— Executive Brief & 5/5 防幻覺實證
 - 停留在首頁 **Executive Brief & Guardrails**。

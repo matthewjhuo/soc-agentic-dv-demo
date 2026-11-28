@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geminicli_dv_agent — Agentic DV Platform Showcase</title>
+<style>
+:root {
+  --bg: #0a101d;
+  --surface: #111a2c;
+  --surface-2: #162238;
+  --border: #253654;
+  --border-hi: #38bdf8;
+  --text: #e6eef9;
+  --muted: #93a6c2;
+  --cyan: #38bdf8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #14223c 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.card {
+  max-width: 920px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+.fw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(56,189,248,0.16), rgba(99,102,241,0.14));
+  border: 1px solid rgba(56,189,248,0.42);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.fw-bar a { color: #7dd3fc; font-family: var(--mono); font-weight: 700; text-decoration: none; }
+.fw-bar a:hover { text-decoration: underline; }
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pill-cyan { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+.pill-emerald { background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+.pill-amber { background: rgba(251,191,36,0.14); color: #fcd34d; border: 1px solid rgba(251,191,36,0.35); }
+h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+.lead { margin: 0 0 22px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.portal {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.portal:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+.portal.primary { border-color: rgba(56,189,248,0.55); background: linear-gradient(180deg, rgba(56,189,248,0.12), var(--surface-2)); }
+.portal h2 { margin: 10px 0 6px; font-size: 17px; color: #f1f5f9; }
+.portal p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.cta { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--cyan); font-weight: 700; }
+.scope {
+  background: rgba(251,191,36,0.08);
+  border: 1px solid rgba(251,191,36,0.3);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #fde68a;
+  line-height: 1.55;
+}
+.links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+.links a { color: #93c5fd; text-decoration: none; font-family: var(--mono); }
+.links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="fw-bar">
+    <div><span class="pill pill-cyan">FRAMEWORK SHOWCASE</span> Powered by <a href="https://github.com/matthewjhuo/geminicli_dv_agent" target="_blank" rel="noopener noreferrer">github.com/matthewjhuo/geminicli_dv_agent</a></div>
+    <div><span class="pill pill-emerald">commit 0e58a2d · 108 SHA-256 Verified Files</span></div>
+  </div>
+  <h1>geminicli_dv_agent — Agentic DV Platform Showcase</h1>
+  <p class="lead">Governed multi-agent verification orchestration, cryptographic citation verification (<code>EvidenceVerifier</code>), 5/5 live-executed anti-hallucination guardrail rejections, RTL vs. TB false-alarm separation, and interactive SVG timing waveforms on a controlled UCIe-inspired synthetic testbed (<code>DEMO-ADAPTER-v1</code>).</p>
+  <div class="grid">
+    <a class="portal primary" href="demo/index.html">
+      <span class="pill pill-cyan">RECOMMENDED · EXECUTIVE &amp; 7 CASES</span>
+      <h2>Interactive Executive &amp; Engineering Dashboard</h2>
+      <p>Start with the Executive Brief &amp; 5/5 Guardrail Proof Board, then inspect any of the 7 cases (DAG, redacted prompts, SHA-256 citations, SVG waveform, and reference diff).</p>
+      <span class="cta">Open demo/index.html →</span>
+    </a>
+    <a class="portal" href="walkthrough/index.html">
+      <span class="pill pill-emerald">HANDS-ON · 6-STEP SESSION</span>
+      <h2>CRC Failure vs. Fixed Walkthrough</h2>
+      <p>Explore the 6-step hands-on walkthrough session comparing <code>crc-retry-bug</code> against the controlled <code>fixed</code> reference fixture with live guardrail proofs and VCD export.</p>
+      <span class="cta">Open walkthrough/index.html →</span>
+    </a>
+  </div>
+  <div class="scope">
+    <strong>Engineering Scope Boundary:</strong> Offline deterministic Python model (<code>DEMO-ADAPTER-v1</code>) + <code>MockBackend</code> exercising the pinned genuine <code>dv_agent_platform</code> runtime. Zero live LLM/API calls, zero EDA/SV execution, no normative UCIe compliance claim, <code>signoff_ready=false</code>.
+  </div>
+  <div class="links">
+    <a href="https://github.com/matthewjhuo/geminicli_dv_agent" target="_blank" rel="noopener noreferrer">↗ Framework Repo (geminicli_dv_agent)</a>
+    <a href="https://github.com/matthewjhuo/soc-agentic-dv-demo" target="_blank" rel="noopener noreferrer">↗ Demo Repo (soc-agentic-dv-demo)</a>
+    <a href="https://github.com/matthewjhuo/soc-agentic-dv-demo/blob/main/docs/EXECUTIVE_BRIEF.md" target="_blank" rel="noopener noreferrer">↗ Executive Presentation Brief</a>
+    <a href="https://github.com/matthewjhuo/soc-agentic-dv-demo/blob/main/docs/GEMINI_NATIVE.md" target="_blank" rel="noopener noreferrer">↗ Native Gemini CLI Lab Guide</a>
+  </div>
+</main>
+</body>
+</html>
